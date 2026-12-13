@@ -1,9 +1,9 @@
 {
-  "version": "1.6.0",
-  "sha256": "a9850c87795c31055ac4e3a1a0cadbbb1f3a48132239ea815cd2b15d0437c64e",
-  "size": 988530,
+  "version": "1.7.0",
+  "sha256": "764ef6ca5aeeda6db505461e03b69fbc28b25b0768d21978189407f9ff361caa",
+  "size": 1017845,
   "minShell": 1,
-  "sig": "FiOEbNVhJv4bX3hS5Ovz7KENyWkvYesReqJkt2QOkMwwJ57Fqbgy5otdn8e2p2mE5NUY7oQ8KAohMjwmJ1JHCw==",
-  "created": "2026-12-13T03:25:37.689Z",
-  "notes": "Neu: SYS Desk – Bildschirm teilen und fernsteuern, nur mit Zustimmung (zuschauen, Maus oder volle Kontrolle)."
+  "sig": "gQHdV4NVtAZl/98VUDk8ZA8LkPs50nn6xdWNwak0fbhbMoh2qOlZwuoSYSqI/RvWONXkYUjC4JQUoLWvI72gCQ==",
+  "created": "2026-12-13T03:42:29.954Z",
+  "notes": "Neu: scrollbare Seitenleiste mit Suche, PC-Gesundheit, Monitor-Hz per Klick, Windows-Updates pausieren, Laufwerks-Check, FiveM mit Boost starten."
 }
