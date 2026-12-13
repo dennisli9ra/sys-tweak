@@ -1,0 +1,9 @@
+{
+  "version": "1.2.0",
+  "sha256": "91730209cb244d3d2348b990b66c2055137b945aaba3bae7ec09a024ed7574c4",
+  "size": 341145,
+  "minShell": 1,
+  "sig": "HPRHW1rUKLkBI/GpucUWRnRSk1R31564Vhx+RZGa2Ib56wCBzjDYFUHbaFmL1jXu7P6bes5NOoiP1nbwwmkEBw==",
+  "created": "2026-12-13T02:00:49.013Z",
+  "notes": "Live-Updates und Key-System aktiv. Edit-Bereich mit 4K-Presets, Motion Blur und KI-Upscaling."
+}
