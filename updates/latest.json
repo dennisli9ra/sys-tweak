@@ -1,9 +1,9 @@
 {
-  "version": "1.7.0",
-  "sha256": "764ef6ca5aeeda6db505461e03b69fbc28b25b0768d21978189407f9ff361caa",
-  "size": 1017845,
+  "version": "1.7.1",
+  "sha256": "626054543e92f82340fb1011cf96d2cea67b68d8c53ea5196bbfbd0bb0d91c42",
+  "size": 1019663,
   "minShell": 1,
-  "sig": "gQHdV4NVtAZl/98VUDk8ZA8LkPs50nn6xdWNwak0fbhbMoh2qOlZwuoSYSqI/RvWONXkYUjC4JQUoLWvI72gCQ==",
-  "created": "2026-12-13T03:42:29.954Z",
-  "notes": "Neu: scrollbare Seitenleiste mit Suche, PC-Gesundheit, Monitor-Hz per Klick, Windows-Updates pausieren, Laufwerks-Check, FiveM mit Boost starten."
+  "sig": "S83GRbJwDZATJpQOXZYhfkTDltK7fXtH3Dya0Tm+TmhP6uq/PcMOn/B7VdXJ234C1zRLUWc1vQVIxCMjpQm4DA==",
+  "created": "2026-12-13T04:42:57.523Z",
+  "notes": "SYS Desk: Bildschirmaufnahme repariert (Could not start video source)."
 }
