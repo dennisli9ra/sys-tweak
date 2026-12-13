@@ -1,9 +1,9 @@
 {
-  "version": "1.9.0",
-  "sha256": "3b1e0828ee24d5bc13e779288c7a3ff513e63c7b3d3005463f6f87000e399dbb",
-  "size": 1158546,
+  "version": "1.9.1",
+  "sha256": "e731e5847e77ae12365c49190b26ad0e1a0874cff28c3ea9ae5e0d9ba942a403",
+  "size": 1161469,
   "minShell": 1,
-  "sig": "jclg9Q1T5OBPFwUP6MiYVDHNhA9X+zizFGygDh2IGhMt1eD3sJm6Mm06I0vzbvZ6P+FcznWEGlFilVfBvf01Dw==",
-  "created": "2026-12-13T06:22:32.594Z",
-  "notes": "1.9.0: Free & Premium, Einladungen (+7 Tage), Discord verbinden, Owner-Dashboard mit Fehlerberichten, PC-Check (mit Zustimmung), WASD-Modus, SYS Desk in besserer Qualität mit Windows-Taste/Alt+Tab beim Ziel-PC und Zwischenablage, Sperre meldet sofort ab, News kommen bei allen sofort an."
+  "sig": "oR+H9YoNQpwidb++DHyGDr4RRdXZU1/yGVC6JDjf0Iy6v/v8rvIe4ShCgnrI7ToT/o0Q359ZFaxy6kuVXjwcDw==",
+  "created": "2026-12-13T07:11:37.365Z",
+  "notes": "1.9.1: Start ohne Windows-Nachfrage (Startaufgabe), Fenster kommt zuverlässig nach vorne."
 }
