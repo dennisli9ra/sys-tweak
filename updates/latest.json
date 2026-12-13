@@ -1,9 +1,9 @@
 {
-  "version": "1.8.1",
-  "sha256": "5d2a25092aaad606271e3a73c9b40cac0341b58c6cb46b57bf7e97532be6abef",
-  "size": 1094552,
+  "version": "1.8.2",
+  "sha256": "7bb7fa23904fa175117bcf8ac03992ea560bdb802e7236ca28b8e4aae7101782",
+  "size": 1099258,
   "minShell": 1,
-  "sig": "RzCE8Y/HO3NwYDHmG45an18uKHGapGqrbwgWN5QKWhUSIwAFnKlEugvuKagpt35oln1yoYTXV9GCk7p5FBzKAg==",
-  "created": "2026-12-13T05:46:56.400Z",
-  "notes": "Video-Studio: Turbo-Render – der ganze PC konzentriert sich aufs Rendern (höchste Priorität, Höchstleistungs-Energieplan, kein Standby, KI immer auf der starken Grafikkarte, mehr Threads, schnellere Zwischenbilder, Export parallel zur KI)."
+  "sig": "VDri+/bkLvjrvVkbVhMjrp0VF1VTWjhUdi8zXyIeb4x40Fj1NeLC9aTZuHNfh/tLEur+wKELiO2mX3wSacrgBQ==",
+  "created": "2026-12-13T06:01:28.798Z",
+  "notes": "Neuer Intro-Ladebildschirm beim Öffnen: Logo-Reveal mit Lichtstreif und Ladebalken."
 }
