@@ -1,9 +1,9 @@
 {
-  "version": "1.8.2",
-  "sha256": "7bb7fa23904fa175117bcf8ac03992ea560bdb802e7236ca28b8e4aae7101782",
-  "size": 1099258,
+  "version": "1.9.0",
+  "sha256": "3b1e0828ee24d5bc13e779288c7a3ff513e63c7b3d3005463f6f87000e399dbb",
+  "size": 1158546,
   "minShell": 1,
-  "sig": "VDri+/bkLvjrvVkbVhMjrp0VF1VTWjhUdi8zXyIeb4x40Fj1NeLC9aTZuHNfh/tLEur+wKELiO2mX3wSacrgBQ==",
-  "created": "2026-12-13T06:01:28.798Z",
-  "notes": "Neuer Intro-Ladebildschirm beim Öffnen: Logo-Reveal mit Lichtstreif und Ladebalken."
+  "sig": "jclg9Q1T5OBPFwUP6MiYVDHNhA9X+zizFGygDh2IGhMt1eD3sJm6Mm06I0vzbvZ6P+FcznWEGlFilVfBvf01Dw==",
+  "created": "2026-12-13T06:22:32.594Z",
+  "notes": "1.9.0: Free & Premium, Einladungen (+7 Tage), Discord verbinden, Owner-Dashboard mit Fehlerberichten, PC-Check (mit Zustimmung), WASD-Modus, SYS Desk in besserer Qualität mit Windows-Taste/Alt+Tab beim Ziel-PC und Zwischenablage, Sperre meldet sofort ab, News kommen bei allen sofort an."
 }
