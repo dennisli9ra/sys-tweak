@@ -1,9 +1,9 @@
 {
-  "version": "1.4.1",
-  "sha256": "79e77d25181fc7464da1de2e5ead2546d96e57ce05425a17f78cfa4550d1561e",
-  "size": 904812,
+  "version": "1.5.0",
+  "sha256": "a6c28a5b0308ad84d3ea8d6c529ac6624e1f7af42ed956a7a0a3ae38755e9242",
+  "size": 937874,
   "minShell": 1,
-  "sig": "9tO1+YwVL3Yd55wEHQaJOL2kk8pioQEcR3DLwZzv9ucAgRB04oNtOWlfLiDw9BHwNdrY4+qqYOZD6KCb2lkJDQ==",
-  "created": "2026-12-13T02:54:05.918Z",
-  "notes": "Neues Logo & Banner."
+  "sig": "6wNd8Rejp9YLFwWNDWGB08f/SyoAA1NRbR5T6F1kEa/pR5UPQO27llb399LFBl3+KBoswbZsK7zGq94f94I/Cw==",
+  "created": "2026-12-13T03:07:46.878Z",
+  "notes": "Killer-Modus, Arbeitsspeicher leeren, Treiber-Check, GPU-Hitzewarnung."
 }
