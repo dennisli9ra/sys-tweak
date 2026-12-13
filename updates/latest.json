@@ -1,9 +1,9 @@
 {
-  "version": "1.5.0",
-  "sha256": "a6c28a5b0308ad84d3ea8d6c529ac6624e1f7af42ed956a7a0a3ae38755e9242",
-  "size": 937874,
+  "version": "1.6.0",
+  "sha256": "a9850c87795c31055ac4e3a1a0cadbbb1f3a48132239ea815cd2b15d0437c64e",
+  "size": 988530,
   "minShell": 1,
-  "sig": "6wNd8Rejp9YLFwWNDWGB08f/SyoAA1NRbR5T6F1kEa/pR5UPQO27llb399LFBl3+KBoswbZsK7zGq94f94I/Cw==",
-  "created": "2026-12-13T03:07:46.878Z",
-  "notes": "Killer-Modus, Arbeitsspeicher leeren, Treiber-Check, GPU-Hitzewarnung."
+  "sig": "FiOEbNVhJv4bX3hS5Ovz7KENyWkvYesReqJkt2QOkMwwJ57Fqbgy5otdn8e2p2mE5NUY7oQ8KAohMjwmJ1JHCw==",
+  "created": "2026-12-13T03:25:37.689Z",
+  "notes": "Neu: SYS Desk – Bildschirm teilen und fernsteuern, nur mit Zustimmung (zuschauen, Maus oder volle Kontrolle)."
 }
