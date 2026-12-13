@@ -1,9 +1,9 @@
 {
-  "version": "1.3.0",
-  "sha256": "62faa1192bf6ef9e177f7b207798adf2f5970dcdd1c8b216c835ae5ec205f7e3",
-  "size": 369550,
+  "version": "1.4.0",
+  "sha256": "089978c6c47e97f5e9ab67d2d5e04d93d8c59489c5f24deef6c3b6fc8775be87",
+  "size": 454912,
   "minShell": 1,
-  "sig": "P/dhfd9Y8E8SoDn/kCH9ZrWb/bVKrGHz/bqE+X7TPfyQrFZnSyNPcF/WNqWbJcOrPEWuBjruH/8/XG/5oeVbAg==",
-  "created": "2026-12-13T02:24:20.710Z",
-  "notes": "Neu: Maus & Tastatur – Geräte-Erkennung, Ein-Klick-Maximum, Polling-Rate-Test."
+  "sig": "D+M7Fa+gW6DAmvkJmzNm0BoJsXeE5J3Ed+ybasdahTXWPzn7R8A5E1p4Ejs9ryrJ7osMwbKp18hHYfn2v+JWCw==",
+  "created": "2026-12-13T02:45:01.845Z",
+  "notes": "Großes Update: Overlay & Auto-Boost, Farbe & Monitor, Netzwerk & Ping, Aufräumen, Rangliste, News, Discord-Export, Clips automatisch finden."
 }
