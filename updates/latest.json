@@ -1,9 +1,9 @@
 {
-  "version": "1.7.1",
-  "sha256": "626054543e92f82340fb1011cf96d2cea67b68d8c53ea5196bbfbd0bb0d91c42",
-  "size": 1019663,
+  "version": "1.7.2",
+  "sha256": "de4c4fb0d0cbeaf449cc12f079497e2eba5902708079011a5523e04a240622d5",
+  "size": 1031217,
   "minShell": 1,
-  "sig": "S83GRbJwDZATJpQOXZYhfkTDltK7fXtH3Dya0Tm+TmhP6uq/PcMOn/B7VdXJ234C1zRLUWc1vQVIxCMjpQm4DA==",
-  "created": "2026-12-13T04:42:57.523Z",
-  "notes": "SYS Desk: Bildschirmaufnahme repariert (Could not start video source)."
+  "sig": "MidSx7Go2VlLVprfYixaDkggmseWwdep3c/zgnZg9M7oLd+WtLql/yyFNkDfKldbXJwd+Dghnfq3NLaErasfAA==",
+  "created": "2026-12-13T04:46:54.942Z",
+  "notes": "SYS Desk: Ersatz-Aufnahme über Windows, falls die normale Bildschirmaufnahme scheitert (behebt 'Could not start video source'). Neuer Knopf 'Aufnahme testen'."
 }
