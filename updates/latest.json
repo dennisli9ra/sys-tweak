@@ -1,9 +1,9 @@
 {
-  "version": "1.7.2",
-  "sha256": "de4c4fb0d0cbeaf449cc12f079497e2eba5902708079011a5523e04a240622d5",
-  "size": 1031217,
+  "version": "1.8.0",
+  "sha256": "7299f0d6fc4ff206dafdd618727c236b9f553153d567defcd52979030d6db282",
+  "size": 1090172,
   "minShell": 1,
-  "sig": "MidSx7Go2VlLVprfYixaDkggmseWwdep3c/zgnZg9M7oLd+WtLql/yyFNkDfKldbXJwd+Dghnfq3NLaErasfAA==",
-  "created": "2026-12-13T04:46:54.942Z",
-  "notes": "SYS Desk: Ersatz-Aufnahme über Windows, falls die normale Bildschirmaufnahme scheitert (behebt 'Could not start video source'). Neuer Knopf 'Aufnahme testen'."
+  "sig": "B1J6HZGU1jCVeJ7YOAJhKTQf0jqNcQJ0yWjgmRyCN8dIa0moYf0+GCyiFGhAnT0J0/4CRBqpbXWG4oHLrWczBA==",
+  "created": "2026-12-13T05:14:06.887Z",
+  "notes": "Großes Update: neue aufgeräumte Oberfläche, FPS-Check (findet echte FPS-Bremsen wie Monitorkabel am Mainboard, Single-Channel-RAM, XMP aus, 60 Hz), NVIDIA-Treiberprofil auf Leistung, Logo beim Start und beim Update-Download."
 }
