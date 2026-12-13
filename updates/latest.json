@@ -1,9 +1,9 @@
 {
-  "version": "1.8.0",
-  "sha256": "7299f0d6fc4ff206dafdd618727c236b9f553153d567defcd52979030d6db282",
-  "size": 1090172,
+  "version": "1.8.1",
+  "sha256": "5d2a25092aaad606271e3a73c9b40cac0341b58c6cb46b57bf7e97532be6abef",
+  "size": 1094552,
   "minShell": 1,
-  "sig": "B1J6HZGU1jCVeJ7YOAJhKTQf0jqNcQJ0yWjgmRyCN8dIa0moYf0+GCyiFGhAnT0J0/4CRBqpbXWG4oHLrWczBA==",
-  "created": "2026-12-13T05:14:06.887Z",
-  "notes": "Großes Update: neue aufgeräumte Oberfläche, FPS-Check (findet echte FPS-Bremsen wie Monitorkabel am Mainboard, Single-Channel-RAM, XMP aus, 60 Hz), NVIDIA-Treiberprofil auf Leistung, Logo beim Start und beim Update-Download."
+  "sig": "RzCE8Y/HO3NwYDHmG45an18uKHGapGqrbwgWN5QKWhUSIwAFnKlEugvuKagpt35oln1yoYTXV9GCk7p5FBzKAg==",
+  "created": "2026-12-13T05:46:56.400Z",
+  "notes": "Video-Studio: Turbo-Render – der ganze PC konzentriert sich aufs Rendern (höchste Priorität, Höchstleistungs-Energieplan, kein Standby, KI immer auf der starken Grafikkarte, mehr Threads, schnellere Zwischenbilder, Export parallel zur KI)."
 }
