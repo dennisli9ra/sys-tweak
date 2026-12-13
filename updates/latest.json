@@ -1,9 +1,9 @@
 {
-  "version": "1.9.1",
-  "sha256": "e731e5847e77ae12365c49190b26ad0e1a0874cff28c3ea9ae5e0d9ba942a403",
-  "size": 1161469,
+  "version": "1.9.2",
+  "sha256": "837da78797f0a04f267dcb4fd76e620a8f37fc054331d5d683d0a19dafa55fcc",
+  "size": 1171230,
   "minShell": 1,
-  "sig": "oR+H9YoNQpwidb++DHyGDr4RRdXZU1/yGVC6JDjf0Iy6v/v8rvIe4ShCgnrI7ToT/o0Q359ZFaxy6kuVXjwcDw==",
-  "created": "2026-12-13T07:11:37.365Z",
-  "notes": "1.9.1: Start ohne Windows-Nachfrage (Startaufgabe), Fenster kommt zuverlässig nach vorne."
+  "sig": "jQIgM3jznKH13X3w7toahyzX7KsGYiN+YKPzIdQBZVegbAwzHOwxVoSkRKB59a/qetNTkxhDnPiHTDcUJ2lfBg==",
+  "created": "2026-12-13T07:19:40.333Z",
+  "notes": "1.9.2: Menüfarben und Hintergrund frei wählbar (Einstellungen › Aussehen), optionales Weihnachts-Design mit Schneefall und Lichterkette."
 }
