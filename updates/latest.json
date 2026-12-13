@@ -1,9 +1,9 @@
 {
-  "version": "1.4.0",
-  "sha256": "089978c6c47e97f5e9ab67d2d5e04d93d8c59489c5f24deef6c3b6fc8775be87",
-  "size": 454912,
+  "version": "1.4.1",
+  "sha256": "79e77d25181fc7464da1de2e5ead2546d96e57ce05425a17f78cfa4550d1561e",
+  "size": 904812,
   "minShell": 1,
-  "sig": "D+M7Fa+gW6DAmvkJmzNm0BoJsXeE5J3Ed+ybasdahTXWPzn7R8A5E1p4Ejs9ryrJ7osMwbKp18hHYfn2v+JWCw==",
-  "created": "2026-12-13T02:45:01.845Z",
-  "notes": "Großes Update: Overlay & Auto-Boost, Farbe & Monitor, Netzwerk & Ping, Aufräumen, Rangliste, News, Discord-Export, Clips automatisch finden."
+  "sig": "9tO1+YwVL3Yd55wEHQaJOL2kk8pioQEcR3DLwZzv9ucAgRB04oNtOWlfLiDw9BHwNdrY4+qqYOZD6KCb2lkJDQ==",
+  "created": "2026-12-13T02:54:05.918Z",
+  "notes": "Neues Logo & Banner."
 }
