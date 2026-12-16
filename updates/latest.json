@@ -1,9 +1,9 @@
 {
-  "version": "1.15.0",
-  "sha256": "9d437618856d40150cf179cf89f8ea719c31f06f8aaa7c155cb51602e2a91bbb",
-  "size": 2259573,
+  "version": "1.16.0",
+  "sha256": "7c14d1fac94122d952a70a73a3e006a0132175838ed43a9cbe96d4c24e941597",
+  "size": 2278755,
   "minShell": 1,
-  "sig": "ohXSfRoSbmrmg0JFSzYddUrAQeY9UQqqUD6uYhJiUEIuPOacOxPq4CwaXNAPFfAZQx2QTHYQtt8Z+zVZybxSDQ==",
-  "created": "2026-12-16T23:25:25.369Z",
-  "notes": "1.15.0 – Radar-Editor: Bilder in der Minimap, eigener Spieler-Zeiger, Leisten mit Farbverlauf & Animation"
+  "sig": "T8uKI5f9M5UGQriCmxr6Jj99HJvYReyz7HKG467OfyHnho6qmlCZYoKRmx9v8jJUbCBpxzVpBAQfHkl7a3y2DA==",
+  "created": "2026-12-16T23:34:52.837Z",
+  "notes": "Minimap Creator: Bilder werden richtig durchsichtig (Hintergrund entfernen – automatisch bei Logos mit schwarzem/weißem/einfarbigem Hintergrund, Stärke einstellbar). Neuer Bereich „Rahmen der Karte“: Gold, Chrom, Neon, Zuckerstange, Regenbogen, Schwarz-Weiß, Rot oder eigene Farben/Farbverlauf, Dicke, runde Ecken, optional um die Leisten. Streifen hinter den Leisten frei einfärbbar."
 }
