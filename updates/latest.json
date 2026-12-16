@@ -1,9 +1,9 @@
 {
-  "version": "1.14.1",
-  "sha256": "298c36468f6f3e48a1bd5f741cfd4b6f17ac2043912e6eb4c0fe7f8e048c233d",
-  "size": 2188896,
+  "version": "1.14.2",
+  "sha256": "1dceca37450eb17e64374aca9662369d1b47b38ac978622e9de0efec1e21f5d7",
+  "size": 2189107,
   "minShell": 1,
-  "sig": "a16EfE5eBV2AIjNJkEPvxVe6USnm/XIHZBo3WDgRtpUD9O/rwbhpLNwr70eiFVWNZjxk4QSQ7RPHe1nP3gAFCw==",
-  "created": "2026-12-16T23:08:36.904Z",
-  "notes": "1.14.1 – Vorbereitung Radar-Editor"
+  "sig": "pmVUR1gqwFdYKX/mNOje9iZkfREQ6UKzg/RH+cBgI14USIljtFH+eWYn+MXVWuo9r3eUP0jA5H/04/qdIcJ9Aw==",
+  "created": "2026-12-16T23:14:30.421Z",
+  "notes": "1.14.2 – Radar-Datei wird korrekt aus GTA geladen"
 }
