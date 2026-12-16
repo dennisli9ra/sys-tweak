@@ -1,9 +1,9 @@
 {
-  "version": "1.12.0",
-  "sha256": "ac4f4dd608e305f11a146714cf763760fb61cf746bd017d91a6ae06a084e449d",
-  "size": 2139423,
+  "version": "1.13.0",
+  "sha256": "be06328ed313a5bc00e38033e708fa3b307e8a66be1a49d221807212449c5a53",
+  "size": 2170861,
   "minShell": 1,
-  "sig": "+HhhO7hRsgJKQJrrASZ0jBcqb5IKUZBO1SJLoU0pMOL9+6oRHlotfn5r5p1Aq0k7sXdroy/zisejSRtUWZEzAw==",
-  "created": "2026-12-16T03:57:05.701Z",
-  "notes": "1.12.0 – Minimap: leere Karte, Bild einfügen & positionieren, Hintergrundfarbe, Farben für Leben & Weste"
+  "sig": "2yLtxLjJ86sIsj6mcKBXXplss/K9egHOBkb+6DVbIfysYf25Hk3zL3CdVGD4Cg3UCsyAyjCzsCd4Zz/Jc5A/BQ==",
+  "created": "2026-12-16T04:11:21.395Z",
+  "notes": "1.13.0 – GTA-Bibliothek: Originalkarte und alle Waffen direkt aus deinem GTA laden, ohne OpenIV"
 }
