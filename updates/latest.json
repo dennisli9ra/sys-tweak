@@ -1,9 +1,9 @@
 {
-  "version": "1.10.0",
-  "sha256": "df06e83bf3be49f6e82c5937cea0a995ae63157018f4914c11032a9b54aeaa38",
-  "size": 2016786,
+  "version": "1.11.0",
+  "sha256": "4906195505822d284a37250a4324d4fe57b3af9d4d874767d8c256edec8970dd",
+  "size": 2131758,
   "minShell": 1,
-  "sig": "U//W5KewW1tUwqy3ovB9n8lT8gX8w2pvkY9TwK4KJ47UdgN3F/J2OfRPDq4BgknxlcyL+dk/Y0813SOfB6mhDQ==",
-  "created": "2026-12-16T03:10:59.947Z",
-  "notes": "1.10.0 – FiveM Creator: Minimap Creator + Weapon Skin Creator"
+  "sig": "KSvyn2rBMR4BRQHo5+VPzGXsHVAiYr2ZAPSiP0SVoqFwO+71Lmcsch70FwLxq6Rspx1wF/iDaxJzzF692l1pDw==",
+  "created": "2026-12-16T03:40:28.398Z",
+  "notes": "1.11.0 – FiveM Creator komplett neu: Minimap Creator mit Originalkarte, Waffenskins mit Original-.ytd, 3D-Vorschau und gültigem .ytd-Export"
 }
