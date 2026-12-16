@@ -1,9 +1,9 @@
 {
   "version": "1.9.2",
-  "sha256": "d0435d7057259b9f257de8adc997a26b6aa1b4bb53b0e0ecb352e39e1a7efb3d",
-  "size": 22593646,
+  "sha256": "30dc5d309d2edd9812b6eefe4ca7f425985a313a77e168fcd3fce66dc4123ea4",
+  "size": 2016741,
   "minShell": 1,
-  "sig": "Puv3Ut/+C1zLtIU81g8G53qPiHGev0DcghVTM5MYONqfV83U7KZBArtZ3Id15sCKGCq9t/uAALmxxkMkwHO3Ag==",
-  "created": "2026-12-16T02:47:29.184Z",
-  "notes": "1.10.0 – FiveM Creator: Minimap Creator + Weapon Skin Creator (Platzhalter)"
+  "sig": "OdoPd2A7hTkLBlCR42ZMEicEGmpT/Zlc6i3RMslxVgFjJqnoJXUAl+6Ukku4JtGQ9zluT/kVzgUwfggJEpT2AA==",
+  "created": "2026-12-16T02:54:29.344Z",
+  "notes": "1.10.0 – FiveM Creator: Minimap Creator + Weapon Skin Creator"
 }
