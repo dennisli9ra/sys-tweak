@@ -1,9 +1,9 @@
 {
-  "version": "1.14.0",
-  "sha256": "b605fa65040eac4687304c53330c4a93383d6f28c8769a9178d8c05e44bbaa15",
-  "size": 2186805,
+  "version": "1.14.1",
+  "sha256": "298c36468f6f3e48a1bd5f741cfd4b6f17ac2043912e6eb4c0fe7f8e048c233d",
+  "size": 2188896,
   "minShell": 1,
-  "sig": "SPy6+LWqd1NQ+LOhEdZrDOvBzb+GBMcdNyJQgnGpbgG7lhpUs8XAZNdyNIx9Ngfnj8rAXUXyX0ukZmiCjSqZCw==",
-  "created": "2026-12-16T22:57:04.334Z",
-  "notes": "1.14.0 – Minimap & Waffenskins direkt in FiveM installieren (Mod-RPF für den mods-Ordner)"
+  "sig": "a16EfE5eBV2AIjNJkEPvxVe6USnm/XIHZBo3WDgRtpUD9O/rwbhpLNwr70eiFVWNZjxk4QSQ7RPHe1nP3gAFCw==",
+  "created": "2026-12-16T23:08:36.904Z",
+  "notes": "1.14.1 – Vorbereitung Radar-Editor"
 }
