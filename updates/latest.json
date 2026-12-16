@@ -1,9 +1,9 @@
 {
-  "version": "1.16.0",
-  "sha256": "7c14d1fac94122d952a70a73a3e006a0132175838ed43a9cbe96d4c24e941597",
-  "size": 2278755,
+  "version": "1.16.1",
+  "sha256": "3d5a2cf2b56c0f31e4ad2637b57c18dfc2098bc8fa8b686d82b8485ea565bca0",
+  "size": 2279531,
   "minShell": 1,
-  "sig": "T8uKI5f9M5UGQriCmxr6Jj99HJvYReyz7HKG467OfyHnho6qmlCZYoKRmx9v8jJUbCBpxzVpBAQfHkl7a3y2DA==",
-  "created": "2026-12-16T23:34:52.837Z",
-  "notes": "Minimap Creator: Bilder werden richtig durchsichtig (Hintergrund entfernen – automatisch bei Logos mit schwarzem/weißem/einfarbigem Hintergrund, Stärke einstellbar). Neuer Bereich „Rahmen der Karte“: Gold, Chrom, Neon, Zuckerstange, Regenbogen, Schwarz-Weiß, Rot oder eigene Farben/Farbverlauf, Dicke, runde Ecken, optional um die Leisten. Streifen hinter den Leisten frei einfärbbar."
+  "sig": "vc7q3wT1iKCV7UyFY/hLarT6AS6ReoR2D3rzWrkjIMBfnjmBuaLT65fxL1EWcispgyb1TZXD5tnt9gBnZi3pAQ==",
+  "created": "2026-12-16T23:56:13.481Z",
+  "notes": "Minimap Creator: Schalter „Durchsichtig An/Aus“ pro Bild. Bereich „Karten-Textur“ entfernt – nur noch der Radar-Editor."
 }
