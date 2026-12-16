@@ -1,9 +1,9 @@
 {
-  "version": "1.13.0",
-  "sha256": "be06328ed313a5bc00e38033e708fa3b307e8a66be1a49d221807212449c5a53",
-  "size": 2170861,
+  "version": "1.14.0",
+  "sha256": "b605fa65040eac4687304c53330c4a93383d6f28c8769a9178d8c05e44bbaa15",
+  "size": 2186805,
   "minShell": 1,
-  "sig": "2yLtxLjJ86sIsj6mcKBXXplss/K9egHOBkb+6DVbIfysYf25Hk3zL3CdVGD4Cg3UCsyAyjCzsCd4Zz/Jc5A/BQ==",
-  "created": "2026-12-16T04:11:21.395Z",
-  "notes": "1.13.0 – GTA-Bibliothek: Originalkarte und alle Waffen direkt aus deinem GTA laden, ohne OpenIV"
+  "sig": "SPy6+LWqd1NQ+LOhEdZrDOvBzb+GBMcdNyJQgnGpbgG7lhpUs8XAZNdyNIx9Ngfnj8rAXUXyX0ukZmiCjSqZCw==",
+  "created": "2026-12-16T22:57:04.334Z",
+  "notes": "1.14.0 – Minimap & Waffenskins direkt in FiveM installieren (Mod-RPF für den mods-Ordner)"
 }
