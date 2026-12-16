@@ -1,9 +1,9 @@
 {
-  "version": "1.11.0",
-  "sha256": "4906195505822d284a37250a4324d4fe57b3af9d4d874767d8c256edec8970dd",
-  "size": 2131758,
+  "version": "1.12.0",
+  "sha256": "ac4f4dd608e305f11a146714cf763760fb61cf746bd017d91a6ae06a084e449d",
+  "size": 2139423,
   "minShell": 1,
-  "sig": "KSvyn2rBMR4BRQHo5+VPzGXsHVAiYr2ZAPSiP0SVoqFwO+71Lmcsch70FwLxq6Rspx1wF/iDaxJzzF692l1pDw==",
-  "created": "2026-12-16T03:40:28.398Z",
-  "notes": "1.11.0 – FiveM Creator komplett neu: Minimap Creator mit Originalkarte, Waffenskins mit Original-.ytd, 3D-Vorschau und gültigem .ytd-Export"
+  "sig": "+HhhO7hRsgJKQJrrASZ0jBcqb5IKUZBO1SJLoU0pMOL9+6oRHlotfn5r5p1Aq0k7sXdroy/zisejSRtUWZEzAw==",
+  "created": "2026-12-16T03:57:05.701Z",
+  "notes": "1.12.0 – Minimap: leere Karte, Bild einfügen & positionieren, Hintergrundfarbe, Farben für Leben & Weste"
 }
