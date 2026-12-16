@@ -1,9 +1,9 @@
 {
   "version": "1.9.2",
-  "sha256": "837da78797f0a04f267dcb4fd76e620a8f37fc054331d5d683d0a19dafa55fcc",
-  "size": 1171230,
+  "sha256": "d0435d7057259b9f257de8adc997a26b6aa1b4bb53b0e0ecb352e39e1a7efb3d",
+  "size": 22593646,
   "minShell": 1,
-  "sig": "jQIgM3jznKH13X3w7toahyzX7KsGYiN+YKPzIdQBZVegbAwzHOwxVoSkRKB59a/qetNTkxhDnPiHTDcUJ2lfBg==",
-  "created": "2026-12-13T07:19:40.333Z",
-  "notes": "1.9.2: Menüfarben und Hintergrund frei wählbar (Einstellungen › Aussehen), optionales Weihnachts-Design mit Schneefall und Lichterkette."
+  "sig": "Puv3Ut/+C1zLtIU81g8G53qPiHGev0DcghVTM5MYONqfV83U7KZBArtZ3Id15sCKGCq9t/uAALmxxkMkwHO3Ag==",
+  "created": "2026-12-16T02:47:29.184Z",
+  "notes": "1.10.0 – FiveM Creator: Minimap Creator + Weapon Skin Creator (Platzhalter)"
 }
