@@ -1,9 +1,9 @@
 {
-  "version": "1.18.0",
-  "sha256": "5a6acfbe9a9b1580732451ed6f12cde925a767c4812d8701eaf13f214a5078d3",
-  "size": 3024920,
+  "version": "1.18.1",
+  "sha256": "51c109c07cf071e72143aea85f08041f18caebaf15e984ca5d1c8458f1c51dce",
+  "size": 3026777,
   "minShell": 1,
-  "sig": "wRG5Edvk97ehHek0g24LBtSH2DJwfd0amXKolS8jLn9NmdvZRZhH6DWE8MxNH+nWw2dplsvvfmPUnlb2YPmeDA==",
-  "created": "2026-12-17T00:34:08.686Z",
-  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt Schrift, Streifen und Gravuren (auch die Vertiefungen). Logos, Text und Sticker werden jetzt wie Aufkleber in 3D auf die Waffe gedruckt – Waffe steht beim Platzieren still, frei verschieben, vergrößern und drehen. 20 neue Schriftarten, Text mit Verlauf, Leuchten und Schatten. Neue Sticker (Ketten Gold/Silber/Iced, Panzerkette, Diamant, Krone, Herz, Stern, Flammen, Totenkopf, Blitz, Flügel, Dollar, Pik, Kreuz, Schmetterling, Fadenkreuz, Rose). Neuer Bereich Effekte: Matt bis Spiegelnd (Reflexion), Glitzer, Perlmutt, Abgenutzt. Realistischere Vorschau mit Licht-Stimmungen (Studio, Tag, Nacht, Neon-Club) und „Bild speichern“."
+  "sig": "QFFMazuMsdrsStsEoFufgOHem0icWZ48WHLMHwyZX3w4SHSl+OVGH6eYp3PLSZfdZNbCvfahLqemQ8Krtp7/BQ==",
+  "created": "2026-12-17T00:38:48.044Z",
+  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt jetzt wirklich alle Details – Schrift, Streifen, Seriennummer und Gravuren verschwinden aus Farbe, Oberfläche und Glanz. Nur die Form der Waffe bleibt."
 }
