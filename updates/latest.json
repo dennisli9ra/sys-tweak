@@ -1,9 +1,9 @@
 {
-  "version": "1.21.0",
-  "sha256": "cb1fde5b89dbce627788c2f0faa99495103c75916ddaf3ecff26a1c9acaf753d",
-  "size": 3110920,
+  "version": "1.22.0",
+  "sha256": "0aa5d67a0c368d5c99f52044a50eacef49e37241a1c2f3c5103833ebee5a5426",
+  "size": 3156209,
   "minShell": 1,
-  "sig": "8QMZxUR4BBTIwXDi8w9Hmaqc0UU5iYaeQFI0GSUCYNtVLC26Wp94iPbCOjSnptkf6gz80ylD0x6Q4jj2dDaWAw==",
-  "created": "2026-12-17T01:34:45.586Z",
-  "notes": "Ketten-Anhänger: eigener Text als echter 3D-Anhänger (alle Schriftarten, auch Fett) oder ein selbst heruntergeladenes 3D-Objekt (.glb, .gltf, .obj) an die Kette hängen – Größe und Drehung einstellbar, bekommt das Material der Kette."
+  "sig": "yjGFL8CsXsyn27iOI77Obj2Qc7Y6VzZG3SsppXKcfl/V2s79sHY3j2qGFujOwocBWkH9aARugdvhMiAABIV0AA==",
+  "created": "2026-12-17T21:46:14.908Z",
+  "notes": "Neu: Soundpack-Abteilung (FiveM Creator) – Schuss-Sounds für 21 Waffengruppen und ein eigener Headshot-Sound. Sound aus einer Datei oder direkt aus einem Video (MP4, WEBM, MOV …), Original anhören, zuschneiden mit Maximallänge-Markierung, Lautstärke, Ein-/Ausblenden, Normalisieren. Mit einem Klick in FiveM installieren. Waffenskins: Design-Bild für die ganze Waffe (von der Seite aufgelegt, verschiebbar/skalierbar, auf Wunsch auf beiden Seiten)."
 }
