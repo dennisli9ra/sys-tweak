@@ -1,9 +1,9 @@
 {
-  "version": "1.18.2",
-  "sha256": "ee9484d0be45a58f662e6ec2690d819e4771690511c9bf7325c937de7a8bc8d6",
-  "size": 3028049,
+  "version": "1.19.0",
+  "sha256": "2b4526c94161140a57198b7d7edcdf5f7ae5b6c2bcb4a5de25f26771bdd398b3",
+  "size": 3058537,
   "minShell": 1,
-  "sig": "9s87S5cg/7W7DpaRTuvTQ3iDibzQQgDs8Pbg0g7W7OyQ3AulojiNn9MLLrgOWJ0WanMIYpTW+30OjRuTJAkHBQ==",
-  "created": "2026-12-17T00:43:25.391Z",
-  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt jetzt auch die Aufdruck-Schicht der Waffe (Hersteller-Schrift wie „Hawk & Little“, Seriennummer, Kaliber-Angabe) – nur die Form bleibt."
+  "sig": "rs35fQyrPTeHsZhOoDjpd3P6MsbcIbNpkFleTP1kQFnZOypoqMrJ5YiiCCDyfEPHzZ/X2wHIKjyFY3RLYXPaCQ==",
+  "created": "2026-12-17T00:58:20.596Z",
+  "notes": "Waffenskin Studio: Neuer Bereich „Aufsätze“ – Magazin, Schalldämpfer, Lampe, Visier & Griff an der Waffe anzeigen und einzeln färben. Schärfere Aufdrucke: Farb-Texturen in doppelter Auflösung (HD), Text & Logos mit weichen Kanten. Farbverlauf entlang der Waffe (Länge, Höhe, schräg), dritte Farbe und 12 fertige Verläufe. 12 Effekte: Glitzer, Strass-Steine, Holo-Folie, Perlmutt, Carbon, Leuchtende Kanten, Gravuren betonen, Farbspritzer, Eis, Rost, Kratzer, Abgenutzt."
 }
