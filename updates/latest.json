@@ -1,9 +1,9 @@
 {
-  "version": "1.18.1",
-  "sha256": "51c109c07cf071e72143aea85f08041f18caebaf15e984ca5d1c8458f1c51dce",
-  "size": 3026777,
+  "version": "1.18.2",
+  "sha256": "ee9484d0be45a58f662e6ec2690d819e4771690511c9bf7325c937de7a8bc8d6",
+  "size": 3028049,
   "minShell": 1,
-  "sig": "QFFMazuMsdrsStsEoFufgOHem0icWZ48WHLMHwyZX3w4SHSl+OVGH6eYp3PLSZfdZNbCvfahLqemQ8Krtp7/BQ==",
-  "created": "2026-12-17T00:38:48.044Z",
-  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt jetzt wirklich alle Details – Schrift, Streifen, Seriennummer und Gravuren verschwinden aus Farbe, Oberfläche und Glanz. Nur die Form der Waffe bleibt."
+  "sig": "9s87S5cg/7W7DpaRTuvTQ3iDibzQQgDs8Pbg0g7W7OyQ3AulojiNn9MLLrgOWJ0WanMIYpTW+30OjRuTJAkHBQ==",
+  "created": "2026-12-17T00:43:25.391Z",
+  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt jetzt auch die Aufdruck-Schicht der Waffe (Hersteller-Schrift wie „Hawk & Little“, Seriennummer, Kaliber-Angabe) – nur die Form bleibt."
 }
