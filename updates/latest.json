@@ -1,9 +1,9 @@
 {
-  "version": "1.16.1",
-  "sha256": "3d5a2cf2b56c0f31e4ad2637b57c18dfc2098bc8fa8b686d82b8485ea565bca0",
-  "size": 2279531,
+  "version": "1.17.0",
+  "sha256": "3509fc16cb3af473eaa092481af1f91b86addce2222c0796da42cd789d0832b7",
+  "size": 2357037,
   "minShell": 1,
-  "sig": "vc7q3wT1iKCV7UyFY/hLarT6AS6ReoR2D3rzWrkjIMBfnjmBuaLT65fxL1EWcispgyb1TZXD5tnt9gBnZi3pAQ==",
-  "created": "2026-12-16T23:56:13.481Z",
-  "notes": "Minimap Creator: Schalter „Durchsichtig An/Aus“ pro Bild. Bereich „Karten-Textur“ entfernt – nur noch der Radar-Editor."
+  "sig": "XSr+++b8zJmhsOeOMOj5bOPtcmiSTJLC2TKOjLuo0EorYSTseln3Uqen9oC7aC03x18cFsSvVjwGeIUwXK+6DA==",
+  "created": "2026-12-17T00:13:54.115Z",
+  "notes": "Neues Waffenskin Studio: echtes 3D-Modell jeder Waffe direkt aus GTA, ganze Waffe oder einzelne Bauteile per Klick färben, 24 Designs (Chrom, Gold, Roségold, Iced Out, Neon, Carbon, Tarnmuster, Galaxie, Lava, Marmor, Tiger …), eigene Farben & Verläufe, Logos und Text direkt auf die Waffe setzen (Hintergrund durchsichtig an/aus), Feinschliff mit Helligkeit, Kontrast, Sättigung, Farbton und Glanz, Rückgängig. Mit einem Klick in FiveM installieren – kein OpenIV, kein zweites Programm."
 }
