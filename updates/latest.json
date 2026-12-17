@@ -1,9 +1,9 @@
 {
-  "version": "1.17.0",
-  "sha256": "3509fc16cb3af473eaa092481af1f91b86addce2222c0796da42cd789d0832b7",
-  "size": 2357037,
+  "version": "1.18.0",
+  "sha256": "5a6acfbe9a9b1580732451ed6f12cde925a767c4812d8701eaf13f214a5078d3",
+  "size": 3024920,
   "minShell": 1,
-  "sig": "XSr+++b8zJmhsOeOMOj5bOPtcmiSTJLC2TKOjLuo0EorYSTseln3Uqen9oC7aC03x18cFsSvVjwGeIUwXK+6DA==",
-  "created": "2026-12-17T00:13:54.115Z",
-  "notes": "Neues Waffenskin Studio: echtes 3D-Modell jeder Waffe direkt aus GTA, ganze Waffe oder einzelne Bauteile per Klick färben, 24 Designs (Chrom, Gold, Roségold, Iced Out, Neon, Carbon, Tarnmuster, Galaxie, Lava, Marmor, Tiger …), eigene Farben & Verläufe, Logos und Text direkt auf die Waffe setzen (Hintergrund durchsichtig an/aus), Feinschliff mit Helligkeit, Kontrast, Sättigung, Farbton und Glanz, Rückgängig. Mit einem Klick in FiveM installieren – kein OpenIV, kein zweites Programm."
+  "sig": "wRG5Edvk97ehHek0g24LBtSH2DJwfd0amXKolS8jLn9NmdvZRZhH6DWE8MxNH+nWw2dplsvvfmPUnlb2YPmeDA==",
+  "created": "2026-12-17T00:34:08.686Z",
+  "notes": "Waffenskin Studio: „Saubere Farbe“ entfernt Schrift, Streifen und Gravuren (auch die Vertiefungen). Logos, Text und Sticker werden jetzt wie Aufkleber in 3D auf die Waffe gedruckt – Waffe steht beim Platzieren still, frei verschieben, vergrößern und drehen. 20 neue Schriftarten, Text mit Verlauf, Leuchten und Schatten. Neue Sticker (Ketten Gold/Silber/Iced, Panzerkette, Diamant, Krone, Herz, Stern, Flammen, Totenkopf, Blitz, Flügel, Dollar, Pik, Kreuz, Schmetterling, Fadenkreuz, Rose). Neuer Bereich Effekte: Matt bis Spiegelnd (Reflexion), Glitzer, Perlmutt, Abgenutzt. Realistischere Vorschau mit Licht-Stimmungen (Studio, Tag, Nacht, Neon-Club) und „Bild speichern“."
 }
