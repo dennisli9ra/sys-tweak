@@ -1,9 +1,9 @@
 {
-  "version": "1.20.0",
-  "sha256": "261b2261c5160850586ba5f58c4c5c7aa6e7a5034089d184005ce1179ab67c92",
-  "size": 3097658,
+  "version": "1.21.0",
+  "sha256": "cb1fde5b89dbce627788c2f0faa99495103c75916ddaf3ecff26a1c9acaf753d",
+  "size": 3110920,
   "minShell": 1,
-  "sig": "XQf4p05+s6Y4/GchpHpu0CXdPCshRtwGoyBKdm0fiLfOQy+A6RhQxyyIplQYWpg19lJykiX+/PBubNUdXmzFBQ==",
-  "created": "2026-12-17T01:22:59.855Z",
-  "notes": "Waffenskin Studio: Neuer Bereich „Form & Ketten“. Bauteile der Waffe per Klick entfernen (z. B. Platten, Knöpfe, Stufen) – für einen komplett cleanen Look. Echte 3D-Ketten an die Waffe bauen: hängend mit Anhänger (Herz, Stern, Diamant, Kreuz, Münze, Krone, Dollar) oder als Bogen zwischen zwei Punkten; Material Gold, Silber, Roségold, Schwarz, Iced Out oder eigene Farbe; Länge, Gliedgröße, Dicke und Durchhang einstellbar. Das Waffenmodell wird dafür direkt im Tool umgebaut – kein OpenIV, kein Blender."
+  "sig": "8QMZxUR4BBTIwXDi8w9Hmaqc0UU5iYaeQFI0GSUCYNtVLC26Wp94iPbCOjSnptkf6gz80ylD0x6Q4jj2dDaWAw==",
+  "created": "2026-12-17T01:34:45.586Z",
+  "notes": "Ketten-Anhänger: eigener Text als echter 3D-Anhänger (alle Schriftarten, auch Fett) oder ein selbst heruntergeladenes 3D-Objekt (.glb, .gltf, .obj) an die Kette hängen – Größe und Drehung einstellbar, bekommt das Material der Kette."
 }
