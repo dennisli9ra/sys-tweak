@@ -1,9 +1,9 @@
 {
-  "version": "1.19.0",
-  "sha256": "2b4526c94161140a57198b7d7edcdf5f7ae5b6c2bcb4a5de25f26771bdd398b3",
-  "size": 3058537,
+  "version": "1.20.0",
+  "sha256": "261b2261c5160850586ba5f58c4c5c7aa6e7a5034089d184005ce1179ab67c92",
+  "size": 3097658,
   "minShell": 1,
-  "sig": "rs35fQyrPTeHsZhOoDjpd3P6MsbcIbNpkFleTP1kQFnZOypoqMrJ5YiiCCDyfEPHzZ/X2wHIKjyFY3RLYXPaCQ==",
-  "created": "2026-12-17T00:58:20.596Z",
-  "notes": "Waffenskin Studio: Neuer Bereich „Aufsätze“ – Magazin, Schalldämpfer, Lampe, Visier & Griff an der Waffe anzeigen und einzeln färben. Schärfere Aufdrucke: Farb-Texturen in doppelter Auflösung (HD), Text & Logos mit weichen Kanten. Farbverlauf entlang der Waffe (Länge, Höhe, schräg), dritte Farbe und 12 fertige Verläufe. 12 Effekte: Glitzer, Strass-Steine, Holo-Folie, Perlmutt, Carbon, Leuchtende Kanten, Gravuren betonen, Farbspritzer, Eis, Rost, Kratzer, Abgenutzt."
+  "sig": "XQf4p05+s6Y4/GchpHpu0CXdPCshRtwGoyBKdm0fiLfOQy+A6RhQxyyIplQYWpg19lJykiX+/PBubNUdXmzFBQ==",
+  "created": "2026-12-17T01:22:59.855Z",
+  "notes": "Waffenskin Studio: Neuer Bereich „Form & Ketten“. Bauteile der Waffe per Klick entfernen (z. B. Platten, Knöpfe, Stufen) – für einen komplett cleanen Look. Echte 3D-Ketten an die Waffe bauen: hängend mit Anhänger (Herz, Stern, Diamant, Kreuz, Münze, Krone, Dollar) oder als Bogen zwischen zwei Punkten; Material Gold, Silber, Roségold, Schwarz, Iced Out oder eigene Farbe; Länge, Gliedgröße, Dicke und Durchhang einstellbar. Das Waffenmodell wird dafür direkt im Tool umgebaut – kein OpenIV, kein Blender."
 }
