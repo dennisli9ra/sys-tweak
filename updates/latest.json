@@ -1,9 +1,9 @@
 {
-  "version": "1.24.3",
-  "sha256": "bdde874e5c01b9eb11f5f6404c4cb034c07cfeafe99adfcb75667d2c881ec75e",
-  "size": 3305084,
+  "version": "1.25.0",
+  "sha256": "b2f9b176bc3c4220ca4dfa6c882e69a9dff4a42d8342a13dfd00505d0a8472ec",
+  "size": 3308721,
   "minShell": 1,
-  "sig": "gfQv+7VIhFZ6Ol6e6fxU5PMMaHsZ/KeeCu6uCsfdn2S41osG2NFmWBXFFRRBU2I4J+x8hbolzqc4wouGGyu/AA==",
-  "created": "2026-12-18T02:45:15.228Z",
-  "notes": "Team-Rollen: Owner, Management, Supporter – Supporter haben einen eigenen Team-Bereich. Sperren mit Dauer (1 Stunde bis dauerhaft) und Grund – der Grund wird beim Anmelden angezeigt, Sperren laufen automatisch ab. Beta Tester und Freund im Admin-Bereich vergeben. Neues Admin-Protokoll: jede Aktion wird gespeichert und in den Team-Kanal im Discord geschickt."
+  "sig": "nnV0+kSPEzkE41OzF5WsZz2h4Jh+mARhsmn7dYR/Jlw4Nr+2Czc4zuwzz5Q55peKvE9lqowL64XG0q9KLZ9hCw==",
+  "created": "2026-12-18T03:07:07.544Z",
+  "notes": "SYS Tweak heißt jetzt SYS Essentials! Neuer Name überall: im Fenster, im Infobereich, in Meldungen, Verknüpfungen auf dem Desktop und im Startmenü und im Eintrag unter Apps. Deine Anmeldung, Configs, Backups und Einstellungen bleiben genau so, wie sie sind."
 }
