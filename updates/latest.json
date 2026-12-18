@@ -1,9 +1,9 @@
 {
-  "version": "1.23.0",
-  "sha256": "4c67b0993b362667deba156d5c0b45f5ab7965be42fb883b0d2a833549c030ea",
-  "size": 3172391,
+  "version": "1.23.1",
+  "sha256": "23912a0fa1e49d2f2284efee79cfb8ef57b48afe4f93a9d00100affd5bc83b57",
+  "size": 3172975,
   "minShell": 1,
-  "sig": "tHJp33hTXfDyOucUFBLU15AVmKp99jEkLsRQFw/vw8W4eU+mQIDD+nRBcNNohs7Mvla/XaW75VOVgeWY7foDCw==",
-  "created": "2026-12-18T00:59:06.236Z",
-  "notes": "Soundpack: voller Sound-Editor. Effekte (Tonhöhe, Bass, Mitten, Höhen, Wumms/Druck, Verzerrung, Dumpf/Schalldämpfer, Retro, Hall, Raumgröße, Echo, Rückwärts) mit 9 Vorlagen, Ebenen zum Übereinanderlegen (eigene Dateien/Videos oder GTA-Originale), Original-Sounds direkt bearbeiten, Live-Ergebnis mit Maximallänge, Vorher/Nachher anhören, kein Übersteuern mehr."
+  "sig": "kgPPRc77fsLXbMuQaLRmXU25tG4EisyySiwXzvA6P7MOz2GOhnw509GblrOVpJezNWmB0XeV6e8WFtAh4yexBw==",
+  "created": "2026-12-18T01:07:54.549Z",
+  "notes": "Design: Alle Scrollleisten im ganzen Tool sind jetzt dunkel und schmal (keine weißen Balken und Pfeile mehr)."
 }
