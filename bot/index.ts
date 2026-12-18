@@ -176,6 +176,41 @@ async function setup(guild: string, token: string | null) {
   const teamAllow = (extra: bigint[] = []) => T.map((id) => ({ id, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.EMBED, P.ATTACH, P.ADD_REACT, P.SLASH, ...extra), deny: '0' }));
   const readOnly = [{ id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.ADD_REACT), deny: perm(P.SEND, P.THREADS) }, ...teamAllow()];
   const open = [{ id: everyone, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.EMBED, P.ATTACH, P.ADD_REACT, P.SLASH), deny: '0' }];
+  // Verifizierung: Wer schon auf dem Server ist, bekommt einmalig automatisch „Member“, damit niemand ausgesperrt wird.
+  // Danach sehen Neue nur Willkommen, Regeln und Verify, bis sie auf „Verifizieren“ klicken.
+  let gate = false;
+  {
+    const c0 = await cfg();
+    if (c0.discord_gate_done === '1') gate = true;
+    else {
+      try {
+        let after = '0', n = 0;
+        for (;;) {
+          const list = await dc('GET', `/guilds/${guild}/members?limit=1000&after=${after}`);
+          if (!list || !list.length) break;
+          for (const m of list) {
+            if (!m.user || m.user.bot || (m.roles || []).includes(R.member)) continue;
+            await dc('PUT', `/guilds/${guild}/members/${m.user.id}/roles/${R.member}`, undefined, 'Verifizierung eingeführt').catch(() => {});
+            n++;
+          }
+          after = list[list.length - 1].user.id;
+          if (list.length < 1000) break;
+        }
+        await setCfg({ discord_gate_done: '1' });
+        gate = true;
+        log.push(n ? `${n} bestehende Mitglieder automatisch verifiziert` : 'Verifizierung aktiv');
+      } catch (e) {
+        log.push('Verifizierung: Mitgliederliste nicht lesbar (Server Members Intent aus) – Kanäle bleiben vorerst für alle sichtbar');
+      }
+    }
+  }
+  const gated = (ow: any[]) => {
+    if (!gate) return ow;
+    const e = ow.find((x) => x.id === everyone);
+    const rest = ow.filter((x) => x.id !== everyone);
+    return [{ id: everyone, type: 0, allow: '0', deny: perm(P.VIEW) }, { id: R.member, type: 0, allow: e ? e.allow : perm(P.VIEW), deny: e ? e.deny : '0' }, ...rest];
+  };
+  const readOnlyG = gated(readOnly), openG = gated(open);
   const only = (...ids: string[]) => [
     { id: everyone, type: 0, allow: '0', deny: perm(P.VIEW) },
     ...ids.map((id) => ({ id, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.EMBED, P.ATTACH, P.ADD_REACT, P.SLASH), deny: '0' })),
@@ -219,19 +254,19 @@ async function setup(guild: string, token: string | null) {
   const cInfo = await cat('╭ SYS ESSENTIALS', readOnly, ['╭ SYS TWEAK']);
   const welcome = await ch('👋・willkommen', cInfo, readOnly, 'Willkommen bei SYS ESSENTIALS');
   const rules = await ch('📜・regeln', cInfo, readOnly, 'Regeln');
-  const announce = await ch('📣・ankündigungen', cInfo, readOnly, 'Ankündigungen und News aus SYS Essentials');
-  const prices = await ch('💎・preise', cInfo, readOnly, 'Preise und Aktionen');
+  const announce = await ch('📣・ankündigungen', cInfo, readOnlyG, 'Ankündigungen und News aus SYS Essentials');
+  const prices = await ch('💎・preise', cInfo, readOnlyG, 'Preise und Aktionen');
   // #news ist in #ankündigungen aufgegangen
   const oldNews = find(['📢・news'], 0);
   if (oldNews) { await dc('DELETE', `/channels/${oldNews.id}`, undefined, 'Mit #ankündigungen zusammengelegt').catch(() => {}); log.push('#📢・news in #📣・ankündigungen zusammengelegt'); }
   const news = announce;
-  const updates = await ch('🔄・updates', cInfo, readOnly, 'Neue Versionen – kommen automatisch');
-  const rolesCh = await ch('🏷️・rollen', cInfo, readOnly, 'Welche Rolle was kann – im Tool und im Discord');
-  const verify = await ch('✅・verify', cInfo, [...readOnly, { id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.SLASH), deny: perm(P.SEND) }], 'Konto verbinden: /verify CODE');
-  const cCom = await cat('╭ COMMUNITY', open);
-  await ch('💬・chat', cCom, open, 'Quatschen');
-  await ch('🏆・showcase', cCom, open, 'Zeig, was du gebaut hast: Skins, Sounds, Himmel, FPS vorher/nachher und Clips', ['🎨・kreationen']);
-  await ch('🆘・hilfe', cCom, open, 'Fragen zu SYS Essentials');
+  const updates = await ch('🔄・updates', cInfo, readOnlyG, 'Neue Versionen – kommen automatisch');
+  const rolesCh = await ch('🏷️・rollen', cInfo, readOnlyG, 'Welche Rolle was kann – im Tool und im Discord');
+  const verify = await ch('✅・verify', cInfo, [{ id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.SLASH), deny: perm(P.SEND, P.THREADS) }, ...teamAllow()], 'Einmal auf „Verifizieren“ klicken – dann siehst du alles');
+  const cCom = await cat('╭ COMMUNITY', openG);
+  await ch('💬・chat', cCom, openG, 'Quatschen');
+  await ch('🏆・showcase', cCom, openG, 'Zeig, was du gebaut hast: Skins, Sounds, Himmel, FPS vorher/nachher und Clips', ['🎨・kreationen']);
+  await ch('🆘・hilfe', cCom, openG, 'Fragen zu SYS Essentials');
   const cCust = await cat('╭ CUSTOMER', only(R.customer), ['╭ PREMIUM']);
   await ch('💎・customer-chat', cCust, only(R.customer), 'Nur für Customer', ['💎・premium-chat']);
   const cBeta = await cat('╭ BETA', only(R.beta));
@@ -254,8 +289,8 @@ async function setup(guild: string, token: string | null) {
   }
   const cFriend = await cat('╭ FREUNDE', only(R.friend));
   await ch('🤝・freunde', cFriend, only(R.friend), 'Für Freunde des Teams');
-  const cSup = await cat('╭ SUPPORT', readOnly);
-  const tickets = await ch('🎫・tickets', cSup, readOnly, 'Customer werden oder Hilfe – Ticket öffnen');
+  const cSup = await cat('╭ SUPPORT', readOnlyG);
+  const tickets = await ch('🎫・tickets', cSup, readOnlyG, 'Customer werden oder Hilfe – Ticket öffnen');
   const cTickets = await cat('╭ TICKETS', ticketsCat);
   const cTeam = await cat('╭ TEAM', teamOnly);
   const teamInfo = await ch('📖・team-infos', cTeam, teamRead, 'Wer darf was – bitte lesen');
@@ -302,13 +337,16 @@ async function setup(guild: string, token: string | null) {
     '',
     'Wer sich nicht daran hält, wird gesperrt – im Discord und im Tool.',
   ].join('\n'))] });
-  await post(verify, { embeds: [embed('Konto verbinden', [
-    '1. Öffne **SYS Essentials** › **Einstellungen** › **Discord verbinden**',
-    '2. Klick auf **Code erzeugen**',
-    '3. Schreib hier: `/verify DEINCODE`',
-    '',
-    'Deine Rollen kommen danach automatisch: **Member**, mit Key **Customer**, dazu Team-, Beta- und Freund-Rollen aus deinem SYS-Konto.',
-  ].join('\n'))] });
+  await upsert(verify, {
+    embeds: [embed('✅ Verifizieren', [
+      '**Klick unten auf „Verifizieren“** – dann bist du **Member** und siehst alle Kanäle.',
+      '',
+      '**Du nutzt SYS Essentials?** Verbinde zusätzlich dein Konto, dann kommen Customer-, Beta- und Team-Rollen automatisch:',
+      '1. In SYS Essentials › **Einstellungen** › **Discord verbinden** › **Code erzeugen**',
+      '2. Hier `/verify DEINCODE` eingeben',
+    ].join('\n'), { thumbnail: { url: LOGO } })],
+    components: [{ type: 1, components: [{ type: 2, style: 3, label: 'Verifizieren', emoji: { name: '✅' }, custom_id: 'verify:click' }] }],
+  });
   {
     await upsert(rolesCh, { embeds: [
       embed('🏷️ Rollen bei SYS ESSENTIALS', 'So ist das aufgebaut – im **Tool** und im **Discord**. Rollen aus deinem SYS-Konto kommen nach `/verify` automatisch.', { thumbnail: { url: LOGO } }),
@@ -318,7 +356,7 @@ async function setup(guild: string, token: string | null) {
       { color: 0xb07cff, title: '🧪 Beta Tester', description: '**Tool:** testet neue Funktionen zuerst.\n**Discord:** Zugang zu #beta und #bugs.' },
       { color: 0xd9d9de, title: '💎 Customer', description: '**Tool:** aktiver Key – alle Premium-Funktionen (FiveM Creator, Video-Studio, Community teilen …).\n**Discord:** Customer-Chat.' },
       { color: 0x46d17d, title: '🤝 Freund', description: '**Discord:** Freunde des Teams – eigener Kanal.' },
-      { color: 0x8a8a94, title: '👤 Member', description: '**Tool:** verbundenes Konto, Free-Version.\n**Discord:** Community-Kanäle.' },
+      { color: 0x8a8a94, title: '👤 Member', description: '**Discord:** alle Community-Kanäle – einmal in #verify auf „Verifizieren“ klicken.\n**Tool:** Free-Version.' },
     ] });
   }
   {
@@ -594,6 +632,18 @@ async function interaction(i: any): Promise<Response> {
 
   if (i.type === 3) {
     const id = i.data.custom_id;
+    if (id === 'verify:click') {
+      const c = await cfg();
+      const role = c.discord_role_member;
+      if (!role) return reply('Die Verifizierung ist noch nicht eingerichtet.');
+      if ((i.member.roles || []).includes(role)) return reply('✅ Du bist schon verifiziert.');
+      try {
+        await dc('PUT', `/guilds/${guild}/members/${user.id}/roles/${role}`, undefined, 'Verifiziert');
+      } catch (e) {
+        return reply('❌ Das hat nicht geklappt – bitte melde dich beim Team.');
+      }
+      return reply('✅ **Verifiziert!** Du bist jetzt Member und siehst alle Kanäle. Schau in #💎・preise und #🆘・hilfe vorbei.');
+    }
     if (id === 'ticket:premium' || id === 'ticket:help') {
       background(openTicket(guild, user, id === 'ticket:premium' ? 'premium' : 'help').then((t) => followUp(i.token, t)).catch((e) => followUp(i.token, '❌ ' + (e as Error).message)));
       return json({ type: 5, data: { flags: 64 } });
