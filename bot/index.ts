@@ -219,8 +219,12 @@ async function setup(guild: string, token: string | null) {
   const cInfo = await cat('╭ SYS ESSENTIALS', readOnly, ['╭ SYS TWEAK']);
   const welcome = await ch('👋・willkommen', cInfo, readOnly, 'Willkommen bei SYS ESSENTIALS');
   const rules = await ch('📜・regeln', cInfo, readOnly, 'Regeln');
-  const announce = await ch('📣・ankündigungen', cInfo, readOnly, 'Wichtige Ankündigungen vom Team');
-  const news = await ch('📢・news', cInfo, readOnly, 'News aus SYS Essentials – kommen automatisch');
+  const announce = await ch('📣・ankündigungen', cInfo, readOnly, 'Ankündigungen und News aus SYS Essentials');
+  const prices = await ch('💎・preise', cInfo, readOnly, 'Preise und Aktionen');
+  // #news ist in #ankündigungen aufgegangen
+  const oldNews = find(['📢・news'], 0);
+  if (oldNews) { await dc('DELETE', `/channels/${oldNews.id}`, undefined, 'Mit #ankündigungen zusammengelegt').catch(() => {}); log.push('#📢・news in #📣・ankündigungen zusammengelegt'); }
+  const news = announce;
   const updates = await ch('🔄・updates', cInfo, readOnly, 'Neue Versionen – kommen automatisch');
   const rolesCh = await ch('🏷️・rollen', cInfo, readOnly, 'Welche Rolle was kann – im Tool und im Discord');
   const verify = await ch('✅・verify', cInfo, [...readOnly, { id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.SLASH), deny: perm(P.SEND) }], 'Konto verbinden: /verify CODE');
@@ -273,7 +277,7 @@ async function setup(guild: string, token: string | null) {
     }
     await dc('POST', `/channels/${channel.id}/messages`, msg);
   };
-  await post(welcome, { embeds: [
+  await upsert(welcome, { embeds: [
     { image: { url: BANNER }, color: COLOR },
     embed('Willkommen bei SYS ESSENTIALS', [
       '**Mehr FPS, weniger Input-Lag – sicher und umkehrbar.**',
@@ -285,6 +289,7 @@ async function setup(guild: string, token: string | null) {
       '',
       `➡️ Konto verbinden: <#${verify.id}>`,
       `🏷️ Rollen erklärt: <#${rolesCh.id}>`,
+      `💎 Preise: <#${prices.id}>`,
       `🎫 Customer werden & Hilfe: <#${tickets.id}>`,
     ].join('\n'), { thumbnail: { url: LOGO } }),
   ] });
@@ -341,10 +346,43 @@ async function setup(guild: string, token: string | null) {
       '• Interne Infos bleiben im Team-Bereich',
     ].join('\n'))] });
   }
+  // Reihenfolge im Info-Bereich
+  try {
+    await dc('PATCH', `/guilds/${guild}/channels`, [welcome, rules, announce, prices, updates, rolesCh, verify].map((x, i) => ({ id: x.id, position: i })), 'SYS Setup');
+  } catch (_) { /* Reihenfolge optional */ }
+  await upsert(prices, { embeds: [
+    embed('💎 Preise', [
+      'Ein Key schaltet **alle Premium-Funktionen** frei: FPS-Check, Video-Studio, FiveM Creator (Waffenskins, Soundpacks, Himmel & Grafik, Minimap) und das Teilen in der Community.',
+      '',
+      '🗓️ **1 Woche** – **5 €**',
+      '📅 **1 Monat** – **10 €**',
+      '♾️ **Lifetime** – **15 €**',
+      '',
+      `So kaufst du: Ticket in <#${tickets.id}> öffnen → Laufzeit nennen → bezahlen → Key kommt direkt ins Ticket.`,
+      'Die Laufzeit startet erst, wenn du den Key einlöst. Ein Key gilt für ein Konto auf einem PC.',
+    ].join('\n'), { thumbnail: { url: LOGO } }),
+    { color: 0x46d17d, title: '🎁 Aktion: Freunde einladen', description: [
+      '• Lade **5 Freunde** in den Discord ein, die ihr Konto mit `/verify` verbinden → **1 Woche gratis**.',
+      '• Bringst du einen **neuen Kunden**, der kauft → **+1 Woche** auf deinen Key.',
+      '• Du hast schon **Lifetime**? Dann bekommt dein geworbener Kollege die Woche obendrauf.',
+      '',
+      `Melde dich dafür einfach mit den Namen in <#${tickets.id}>.`,
+    ].join('\n') },
+  ] });
+  // Alte Verweise auf #news in Ankündigungen auf den Preis-Kanal umbiegen
+  try {
+    const msgs = await dc('GET', `/channels/${announce.id}/messages?limit=30`);
+    for (const m of msgs || []) {
+      if (!m.author || m.author.id !== meId || !m.embeds || !m.embeds.length) continue;
+      const before = JSON.stringify(m.embeds.map(cleanEmbed));
+      const after = before.replace(/Alle Details stehen in #📢・news\./g, `Alle Details: <#${prices.id}>`);
+      if (after !== before) await dc('PATCH', `/channels/${announce.id}/messages/${m.id}`, { embeds: JSON.parse(after) });
+    }
+  } catch (_) { /* egal */ }
   // Ticket-Nachricht anlegen oder auf den neuen Stand bringen
   const ticketMsg = {
     embeds: [embed('Tickets', [
-      '💎 **Customer werden** – **1 Woche 5 €** · **1 Monat 10 €** · **Lifetime 15 €**. Bezahlung klären wir im Ticket.',
+      `💎 **Customer werden** – **1 Woche 5 €** · **1 Monat 10 €** · **Lifetime 15 €** (alles in <#${prices.id}>). Bezahlung klären wir im Ticket.`,
       '🛠️ **Hilfe** – Probleme mit SYS Essentials, FPS, FiveM Creator oder Video-Studio.',
       '',
       '🎁 **Aktion:** 5 Freunde einladen, die ihr Konto verbinden → 1 Woche gratis. Bringst du einen Kunden, bekommst du +1 Woche.',
