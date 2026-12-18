@@ -1,9 +1,9 @@
 {
-  "version": "1.24.0",
-  "sha256": "5eab769f00ba36aab3307d787d7b9e97651550bdae950657be250ec5bcf90b4e",
-  "size": 3296976,
+  "version": "1.24.1",
+  "sha256": "e583616875eafea772383acd1b545285ed6cd89a7d2e29759bd2793a81abdff0",
+  "size": 3297710,
   "minShell": 1,
-  "sig": "0/I4H9XLYVQ8wnHfXtLnihJ7CYCxzt/Q7/39975z8je9yq31+4HM6fiWuP4gVZCSZ4j+nvfBV+PmOijIrkzuDw==",
-  "created": "2026-12-18T01:40:47.185Z",
-  "notes": "FiveM Creator: Neuer Bereich „Himmel & Grafik“ – Himmelfarben für jede Uhrzeit, Sonnenauf-/untergang, 8 Stile, FPS-Stufen (Viel FPS / Gute Grafik + viele FPS / Beste Grafik), eigenes Bild als Mond, Wolken (Menge, Größe, Form, eigenes Bild, Low Render) mit Live-Vorschau. Waffenskins: Schießstand mit Rückstoß, Mündungsfeuer, Hülsen, Headshots und deinem eigenen Soundpack-Sound. Neu: Community – Kreationen teilen und von anderen mit einem Klick installieren (Leiste am rechten Rand + eigene Seite)."
+  "sig": "nwqgrExDflKgA71crFvxfKAwImHJff4klt55gwoNN4zxxAduLZ64HmcFeYF/rndgxhVB6mWrwXTJsd708fxfCQ==",
+  "created": "2026-12-18T02:10:45.815Z",
+  "notes": "Schießstand: große Ansicht, kräftigeres Mündungsfeuer. Community: Fenster erscheinen jetzt über der Leiste, Leiste verdeckt die Titelleiste nicht mehr."
 }
