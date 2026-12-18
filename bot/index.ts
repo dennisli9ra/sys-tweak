@@ -226,15 +226,28 @@ async function setup(guild: string, token: string | null) {
   const verify = await ch('✅・verify', cInfo, [...readOnly, { id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.SLASH), deny: perm(P.SEND) }], 'Konto verbinden: /verify CODE');
   const cCom = await cat('╭ COMMUNITY', open);
   await ch('💬・chat', cCom, open, 'Quatschen');
-  await ch('🎨・kreationen', cCom, open, 'Zeig deine Skins, Sounds und Himmel aus dem FiveM Creator');
-  await ch('📈・fps-flex', cCom, open, 'Zeig deine FPS vorher/nachher');
-  await ch('🎬・clips', cCom, open, 'Edits aus dem SYS Video-Studio');
+  await ch('🏆・showcase', cCom, open, 'Zeig, was du gebaut hast: Skins, Sounds, Himmel, FPS vorher/nachher und Clips', ['🎨・kreationen']);
   await ch('🆘・hilfe', cCom, open, 'Fragen zu SYS Essentials');
   const cCust = await cat('╭ CUSTOMER', only(R.customer), ['╭ PREMIUM']);
   await ch('💎・customer-chat', cCust, only(R.customer), 'Nur für Customer', ['💎・premium-chat']);
   const cBeta = await cat('╭ BETA', only(R.beta));
-  const beta = await ch('🧪・beta', cBeta, only(R.beta), 'Neue Funktionen zuerst testen – Feedback hier rein');
-  await ch('🐞・bugs', cBeta, only(R.beta), 'Fehler gefunden? Mit Screenshot und Version melden');
+  const beta = await ch('🧪・beta', cBeta, only(R.beta), 'Neue Funktionen zuerst testen – Feedback und Fehler (mit Screenshot und Version) hier rein');
+  // Zusammengelegte Kanäle: leer → löschen, sonst schreibgeschützt ins Archiv
+  let cArchiv: string | null = null;
+  for (const old of ['📈・fps-flex', '🎬・clips', '🐞・bugs']) {
+    const f = find([old], 0);
+    if (!f) continue;
+    let used = false;
+    try { const m = await dc('GET', `/channels/${f.id}/messages?limit=5`); used = (m || []).some((x: any) => !x.author || !x.author.bot); } catch (_) { used = true; }
+    if (!used) {
+      await dc('DELETE', `/channels/${f.id}`, undefined, 'Zusammengelegt').catch(() => {});
+      log.push(`#${old} entfernt (war leer)`);
+    } else {
+      if (!cArchiv) cArchiv = await cat('╭ ARCHIV', readOnly);
+      await dc('PATCH', `/channels/${f.id}`, { parent_id: cArchiv, permission_overwrites: readOnly }, 'Zusammengelegt').catch(() => {});
+      log.push(`#${old} ins Archiv verschoben`);
+    }
+  }
   const cFriend = await cat('╭ FREUNDE', only(R.friend));
   await ch('🤝・freunde', cFriend, only(R.friend), 'Für Freunde des Teams');
   const cSup = await cat('╭ SUPPORT', readOnly);
@@ -247,6 +260,19 @@ async function setup(guild: string, token: string | null) {
   await ch('🛡️・management', cTeam, mgmtOnly, 'Nur Owner und Management');
 
   const post = async (channel: { id: string; fresh: boolean }, msg: unknown) => { if (channel.fresh) await dc('POST', `/channels/${channel.id}/messages`, msg); };
+  // Vorhandene Bot-Nachricht auf den neuen Stand bringen (sonst neu schreiben)
+  const meId = (await dc('GET', '/users/@me')).id;
+  const upsert = async (channel: { id: string; fresh: boolean }, msg: unknown) => {
+    if (!channel.fresh) {
+      try {
+        const msgs = await dc('GET', `/channels/${channel.id}/messages?limit=30`);
+        const mine = (msgs || []).filter((m: any) => m.author && m.author.id === meId && m.embeds && m.embeds.length);
+        const target = mine[mine.length - 1];
+        if (target) { await dc('PATCH', `/channels/${channel.id}/messages/${target.id}`, msg); return; }
+      } catch (_) { /* neu schreiben */ }
+    }
+    await dc('POST', `/channels/${channel.id}/messages`, msg);
+  };
   await post(welcome, { embeds: [
     { image: { url: BANNER }, color: COLOR },
     embed('Willkommen bei SYS ESSENTIALS', [
@@ -278,8 +304,8 @@ async function setup(guild: string, token: string | null) {
     '',
     'Deine Rollen kommen danach automatisch: **Member**, mit Key **Customer**, dazu Team-, Beta- und Freund-Rollen aus deinem SYS-Konto.',
   ].join('\n'))] });
-  if (rolesCh.fresh) {
-    await dc('POST', `/channels/${rolesCh.id}/messages`, { embeds: [
+  {
+    await upsert(rolesCh, { embeds: [
       embed('🏷️ Rollen bei SYS ESSENTIALS', 'So ist das aufgebaut – im **Tool** und im **Discord**. Rollen aus deinem SYS-Konto kommen nach `/verify` automatisch.', { thumbnail: { url: LOGO } }),
       { color: 0xffd60a, title: '👑 Owner', description: '**Tool:** alles – auch Team-Rollen vergeben und Links einstellen.\n**Discord:** Administrator.' },
       { color: 0xe5484d, title: '🛡️ Management', description: '**Tool:** Keys erstellen & sperren, Laufzeit ändern, Nutzer sperren (auch dauerhaft), PC-Reset, News posten, Beta Tester & Freund vergeben, Dashboard, Community moderieren, Admin-Protokoll.\n**Discord:** Kanäle verwalten, Nachrichten löschen, Timeout, Kicken, Bannen, Audit-Log, Team- & Management-Kanal, Tickets.' },
@@ -290,8 +316,8 @@ async function setup(guild: string, token: string | null) {
       { color: 0x8a8a94, title: '👤 Member', description: '**Tool:** verbundenes Konto, Free-Version.\n**Discord:** Community-Kanäle.' },
     ] });
   }
-  if (teamInfo.fresh) {
-    await dc('POST', `/channels/${teamInfo.id}/messages`, { embeds: [embed('📖 Team-Infos', [
+  {
+    await upsert(teamInfo, { embeds: [embed('📖 Team-Infos', [
       '**Supporter**',
       '• Tickets beantworten und schließen, freundlich bleiben',
       '• Im Tool: PC-Reset, Sperren bis 7 Tage (immer mit Grund), Community-Einträge prüfen',
@@ -301,6 +327,15 @@ async function setup(guild: string, token: string | null) {
       '• Keys erstellen (Bezahlung im Ticket klären), Laufzeiten, dauerhafte Sperren',
       '• Beta Tester & Freund im Tool vergeben – die Discord-Rolle kommt automatisch',
       '',
+      '**Preise**',
+      '• 1 Woche 5 € · 1 Monat 10 € · Lifetime 15 €',
+      '',
+      '**Aktion: Freunde einladen**',
+      '• 5 eingeladene Freunde, die ihr Konto mit /verify verbunden haben → 1 Woche gratis (Key über das Admin-Panel)',
+      '• Wirbt jemand einen neuen Kunden, der kauft → +1 Woche auf seinen Key („+ Zeit“ im Admin-Bereich)',
+      '• Hat der Werber schon Lifetime, bekommt der neue Kunde +1 Woche',
+      '• Prüfen: Einladung im Ticket nennen lassen und unter Servereinstellungen › Einladungen bzw. im Audit-Log gegenchecken',
+      '',
       '**Für alle**',
       `• Jede Aktion landet automatisch in <#${adminLog.id}>`,
       '• Interne Infos bleiben im Team-Bereich',
@@ -309,8 +344,10 @@ async function setup(guild: string, token: string | null) {
   // Ticket-Nachricht anlegen oder auf den neuen Stand bringen
   const ticketMsg = {
     embeds: [embed('Tickets', [
-      '💎 **Customer werden** – Key für 1 Tag, 1 Woche, 1 Monat oder Lifetime. Bezahlung klären wir im Ticket.',
-      '🛠️ **Hilfe** – Probleme mit SYS Essentials, FPS, FiveM Creator oder SYS Desk.',
+      '💎 **Customer werden** – **1 Woche 5 €** · **1 Monat 10 €** · **Lifetime 15 €**. Bezahlung klären wir im Ticket.',
+      '🛠️ **Hilfe** – Probleme mit SYS Essentials, FPS, FiveM Creator oder Video-Studio.',
+      '',
+      '🎁 **Aktion:** 5 Freunde einladen, die ihr Konto verbinden → 1 Woche gratis. Bringst du einen Kunden, bekommst du +1 Woche.',
       '',
       'Klick unten auf einen Knopf. Ein privater Kanal öffnet sich nur für dich und das Team.',
     ].join('\n'), { thumbnail: { url: LOGO } })],
@@ -413,7 +450,7 @@ async function openTicket(guild: string, user: any, kind: string) {
     content: `<@${user.id}> ${pingRoles.map((r) => `<@&${r}>`).join(' ')}`,
     allowed_mentions: { users: [user.id], roles: pingRoles },
     embeds: [embed(kind === 'premium' ? '💎 Customer werden' : '🛠️ Hilfe', (kind === 'premium'
-      ? 'Schreib, welche Laufzeit du möchtest (**1 Tag, 1 Woche, 1 Monat oder Lifetime**) und wie du zahlen willst. Nach der Zahlung bekommst du deinen Key hier im Ticket.'
+      ? 'Schreib, welche Laufzeit du möchtest – **1 Woche 5 €**, **1 Monat 10 €** oder **Lifetime 15 €** – und wie du zahlen willst. Hat dich jemand geworben? Dann nenn seinen Discord-Namen, er bekommt dafür eine Woche gratis. Nach der Zahlung bekommst du deinen Key hier im Ticket.'
       : 'Beschreib kurz dein Problem – gern mit Screenshot. Ein Teammitglied meldet sich gleich.') + acct)],
     components: [{ type: 1, components: [{ type: 2, style: 4, label: 'Ticket schließen', emoji: { name: '🔒' }, custom_id: 'ticket:close' }] }],
   });
