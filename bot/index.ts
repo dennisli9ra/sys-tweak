@@ -267,6 +267,8 @@ async function setup(guild: string, token: string | null) {
   await ch('💬・chat', cCom, openG, 'Quatschen');
   await ch('🏆・showcase', cCom, openG, 'Zeig, was du gebaut hast: Skins, Sounds, Himmel, FPS vorher/nachher und Clips', ['🎨・kreationen']);
   await ch('🆘・hilfe', cCom, openG, 'Fragen zu SYS Essentials');
+  await ch('💡・feedback', cCom, openG, 'Ideen, Wünsche und Kritik zu SYS Essentials – wir lesen alles');
+  const giveaway = await ch('🎉・giveaway', cCom, readOnlyG, 'Gewinnspiele – mitmachen per Knopf');
   const cCust = await cat('╭ CUSTOMER', only(R.customer), ['╭ PREMIUM']);
   await ch('💎・customer-chat', cCust, only(R.customer), 'Nur für Customer', ['💎・premium-chat']);
   const cBeta = await cat('╭ BETA', only(R.beta));
@@ -422,6 +424,7 @@ async function setup(guild: string, token: string | null) {
     embeds: [embed('Tickets', [
       `💎 **Customer werden** – **1 Woche 5 €** · **1 Monat 10 €** · **Lifetime 15 €** (alles in <#${prices.id}>). Bezahlung klären wir im Ticket.`,
       '🛠️ **Hilfe** – Probleme mit SYS Essentials, FPS, FiveM Creator oder Video-Studio.',
+      '🧪 **Beta Tester werden** – Tool testen, Bugs finden, Skins & Minimaps bauen. Dafür gibt es einen Free Key.',
       '',
       '🎁 **Aktion:** 5 Freunde einladen, die ihr Konto verbinden → 1 Woche gratis. Bringst du einen Kunden, bekommst du +1 Woche.',
       '',
@@ -430,6 +433,7 @@ async function setup(guild: string, token: string | null) {
     components: [{ type: 1, components: [
       { type: 2, style: 1, label: 'Customer werden', emoji: { name: '💎' }, custom_id: 'ticket:premium' },
       { type: 2, style: 2, label: 'Hilfe', emoji: { name: '🛠️' }, custom_id: 'ticket:help' },
+      { type: 2, style: 3, label: 'Beta Tester werden', emoji: { name: '🧪' }, custom_id: 'ticket:beta' },
     ] }],
   };
   if (tickets.fresh) await dc('POST', `/channels/${tickets.id}/messages`, ticketMsg);
@@ -461,7 +465,7 @@ async function setup(guild: string, token: string | null) {
     discord_role_owner: R.owner, discord_role_mgmt: R.mgmt, discord_role_support: R.support, discord_role_beta: R.beta,
     discord_role_customer: R.customer, discord_role_friend: R.friend,
     discord_ch_news: news.id, discord_ch_updates: updates.id, discord_cat_tickets: cTickets, discord_ch_announce: announce.id,
-    discord_ch_adminlog: adminLog.id, discord_ch_beta: beta.id,
+    discord_ch_adminlog: adminLog.id, discord_ch_beta: beta.id, discord_ch_giveaway: giveaway.id, discord_ch_verify: verify.id,
   });
   const cur = await cfg();
   if (!cur.ticket_url) await setCfg({ ticket_url: `https://discord.com/channels/${guild}/${tickets.id}` });
@@ -515,7 +519,7 @@ async function openTicket(guild: string, user: any, kind: string) {
   for (const r of teamRoles) overwrites.push({ id: r, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.ATTACH, P.EMBED, P.MANAGE_CH, P.MANAGE_MSG), deny: '0' });
   const pingRoles = [c.discord_role_support || c.discord_role_team, c.discord_role_mgmt].filter(Boolean) as string[];
   const chan = await dc('POST', `/guilds/${guild}/channels`, {
-    name, type: 0, parent_id: c.discord_cat_tickets, topic: `${kind === 'premium' ? 'Customer' : 'Hilfe'} · ${user.id}`, permission_overwrites: overwrites,
+    name, type: 0, parent_id: c.discord_cat_tickets, topic: `${kind === 'premium' ? 'Customer' : kind === 'beta' ? 'Beta' : 'Hilfe'} · ${user.id}`, permission_overwrites: overwrites,
   }, 'Ticket');
   let acct = '';
   try {
@@ -525,7 +529,9 @@ async function openTicket(guild: string, user: any, kind: string) {
   await dc('POST', `/channels/${chan.id}/messages`, {
     content: `<@${user.id}> ${pingRoles.map((r) => `<@&${r}>`).join(' ')}`,
     allowed_mentions: { users: [user.id], roles: pingRoles },
-    embeds: [embed(kind === 'premium' ? '💎 Customer werden' : '🛠️ Hilfe', (kind === 'premium'
+    embeds: [embed(kind === 'premium' ? '💎 Customer werden' : kind === 'beta' ? '🧪 Beta Tester werden' : '🛠️ Hilfe', (kind === 'beta'
+      ? 'Cool, dass du helfen willst! Schreib kurz:\n• deine Hardware (Grafikkarte, Prozessor, RAM)\n• was du testen willst (Tweaks, Waffenskins, Minimaps, Soundpacks, Video-Studio …)\n• wie viel Zeit du ungefähr hast\n\nDas Team schaut es sich an und meldet sich hier.'
+      : kind === 'premium'
       ? 'Schreib, welche Laufzeit du möchtest – **1 Woche 5 €**, **1 Monat 10 €** oder **Lifetime 15 €** – und wie du zahlen willst. Hat dich jemand geworben? Dann nenn seinen Discord-Namen, er bekommt dafür eine Woche gratis. Nach der Zahlung bekommst du deinen Key hier im Ticket.'
       : 'Beschreib kurz dein Problem – gern mit Screenshot. Ein Teammitglied meldet sich gleich.') + acct)],
     components: [{ type: 1, components: [{ type: 2, style: 4, label: 'Ticket schließen', emoji: { name: '🔒' }, custom_id: 'ticket:close' }] }],
@@ -580,6 +586,79 @@ async function rebrand() {
   return text;
 }
 
+// ---------------------------------------------------------------- Gewinnspiele
+function giveawayEmbed(g: any, count: number, winners: string[] | null) {
+  const end = Math.floor(new Date(g.ends_at).getTime() / 1000);
+  const lines = [
+    `**Preis:** ${g.prize}`,
+    `**Gewinner:** ${g.winners}`,
+    winners ? `**Beendet** <t:${end}:f>` : `**Endet** <t:${end}:R> (<t:${end}:f>)`,
+    `**Teilnehmer:** ${count}`,
+    '',
+    winners
+      ? (winners.length ? `🏆 Gewonnen haben: ${winners.map((w) => `<@${w}>`).join(', ')}\nMeldet euch per Ticket, dann gibt es euren Key.` : 'Leider hat niemand teilgenommen.')
+      : 'Klick auf **Mitmachen** – mehr musst du nicht tun. Voraussetzung: verifiziert (Member).',
+  ];
+  return { title: `🎉 ${g.title || 'Giveaway'}`, description: lines.join('\n'), color: winners ? 0x8a8a94 : 0xffd60a, footer: { text: 'SYS ESSENTIALS', icon_url: ICON }, timestamp: g.ends_at };
+}
+async function giveawayCount(id: number) {
+  const r = await fetch(`${SB_URL}/rest/v1/st_giveaway_entries?giveaway_id=eq.${id}&select=discord_id`, { method: 'HEAD', headers: { apikey: SB_KEY, ...(SB_KEY.startsWith('sb_') ? {} : { Authorization: `Bearer ${SB_KEY}` }), Prefer: 'count=exact' } });
+  const cr = r.headers.get('content-range') || '';
+  return Number(cr.split('/')[1]) || 0;
+}
+async function giveawayRefresh(id: number) {
+  const g = (await sb(`st_giveaways?id=eq.${id}&select=*`))[0];
+  if (!g || g.drawn) return;
+  const n = await giveawayCount(id);
+  await dc('PATCH', `/channels/${g.channel_id}/messages/${g.message_id}`, { embeds: [giveawayEmbed(g, n, null)] });
+}
+async function giveawayCreate(b: any) {
+  const c = await cfg();
+  const chId = c.discord_ch_giveaway;
+  if (!chId) throw new Error('Kein Giveaway-Kanal (erst /upgrade).');
+  const g: any = {
+    title: String(b.title || 'Giveaway').slice(0, 120), prize: String(b.prize || '').slice(0, 200), winners: Math.max(1, Math.min(20, Number(b.winners) || 1)),
+    ends_at: new Date(Date.now() + Math.max(1, Number(b.hours) || 24) * 3600000).toISOString(),
+  };
+  const msg = await dc('POST', `/channels/${chId}/messages`, {
+    content: b.ping ? '@everyone' : undefined, allowed_mentions: { parse: b.ping ? ['everyone'] : [] },
+    embeds: [giveawayEmbed(g, 0, null)],
+    components: [{ type: 1, components: [{ type: 2, style: 3, label: 'Mitmachen', emoji: { name: '🎉' }, custom_id: 'gw:join' }] }],
+  });
+  const row = await sb('st_giveaways', { method: 'POST', headers: { Prefer: 'return=representation' }, body: JSON.stringify({ ...g, channel_id: chId, message_id: msg.id }) });
+  return { id: row && row[0] && row[0].id, message: msg.id, ends_at: g.ends_at };
+}
+async function giveawayDraw() {
+  const c = await cfg();
+  const due = await sb(`st_giveaways?drawn=eq.false&ends_at=lte.${encodeURIComponent(new Date().toISOString())}&select=*`);
+  const done: unknown[] = [];
+  for (const g of due || []) {
+    const entries = await sb(`st_giveaway_entries?giveaway_id=eq.${g.id}&select=discord_id`);
+    const pool = (entries || []).map((e: any) => e.discord_id);
+    const winners: string[] = [];
+    while (pool.length && winners.length < g.winners) {
+      const r = new Uint32Array(1); crypto.getRandomValues(r);
+      winners.push(pool.splice(r[0] % pool.length, 1)[0]);
+    }
+    await sb(`st_giveaways?id=eq.${g.id}`, { method: 'PATCH', body: JSON.stringify({ drawn: true, winner_ids: winners }) });
+    await dc('PATCH', `/channels/${g.channel_id}/messages/${g.message_id}`, {
+      embeds: [giveawayEmbed(g, (entries || []).length, winners)],
+      components: [{ type: 1, components: [{ type: 2, style: 2, label: 'Beendet', emoji: { name: '🏁' }, custom_id: 'gw:join', disabled: true }] }],
+    }).catch(() => {});
+    if (winners.length) {
+      await dc('POST', `/channels/${g.channel_id}/messages`, {
+        content: `🎉 Glückwunsch ${winners.map((w) => `<@${w}>`).join(', ')}! Ihr habt **${g.prize}** gewonnen. Öffnet ein Ticket, dann bekommt ihr euren Key.`,
+        allowed_mentions: { users: winners }, message_reference: { message_id: g.message_id },
+      }).catch(() => {});
+    }
+    if (c.discord_ch_adminlog) {
+      await dc('POST', `/channels/${c.discord_ch_adminlog}/messages`, { embeds: [{ title: `🎉 Giveaway beendet: ${g.title}`, color: COLOR, description: `Preis: ${g.prize}\nTeilnehmer: ${(entries || []).length}\nGewinner: ${winners.map((w) => `<@${w}>`).join(', ') || '–'}\n\nKeys bitte im Admin-Bereich erstellen und im Ticket geben.` }] }).catch(() => {});
+    }
+    done.push({ id: g.id, winners });
+  }
+  return done;
+}
+
 function roleName(p: any) {
   if (p.role === 'owner') return '👑 Owner';
   if (p.role === 'admin') return '🛡️ Management';
@@ -632,6 +711,18 @@ async function interaction(i: any): Promise<Response> {
 
   if (i.type === 3) {
     const id = i.data.custom_id;
+    if (id === 'gw:join') {
+      const c = await cfg();
+      if (c.discord_role_member && !(i.member.roles || []).includes(c.discord_role_member)) return reply(`Klick zuerst in <#${c.discord_ch_verify || ''}> auf „Verifizieren“ – dann kannst du mitmachen.`);
+      const rows = await sb(`st_giveaways?message_id=eq.${i.message.id}&select=id,ends_at,drawn`);
+      const g = rows && rows[0];
+      if (!g) return reply('Dieses Gewinnspiel gibt es nicht mehr.');
+      if (g.drawn || new Date(g.ends_at) <= new Date()) return reply('Dieses Gewinnspiel ist schon vorbei.');
+      const ins = await sb('st_giveaway_entries', { method: 'POST', headers: { Prefer: 'resolution=ignore-duplicates,return=representation' }, body: JSON.stringify({ giveaway_id: g.id, discord_id: user.id }) });
+      if (!ins || !ins.length) return reply('✅ Du bist schon dabei – viel Glück!');
+      background(giveawayRefresh(g.id).catch(() => {}));
+      return reply('🎉 Du bist dabei! Die Gewinner werden automatisch ausgelost – viel Glück!');
+    }
     if (id === 'verify:click') {
       const c = await cfg();
       const role = c.discord_role_member;
@@ -644,8 +735,8 @@ async function interaction(i: any): Promise<Response> {
       }
       return reply('✅ **Verifiziert!** Du bist jetzt Member und siehst alle Kanäle. Schau in #💎・preise und #🆘・hilfe vorbei.');
     }
-    if (id === 'ticket:premium' || id === 'ticket:help') {
-      background(openTicket(guild, user, id === 'ticket:premium' ? 'premium' : 'help').then((t) => followUp(i.token, t)).catch((e) => followUp(i.token, '❌ ' + (e as Error).message)));
+    if (id === 'ticket:premium' || id === 'ticket:help' || id === 'ticket:beta') {
+      background(openTicket(guild, user, id.split(':')[1]).then((t) => followUp(i.token, t)).catch((e) => followUp(i.token, '❌ ' + (e as Error).message)));
       return json({ type: 5, data: { flags: 64 } });
     }
     if (id === 'ticket:close') {
@@ -701,6 +792,11 @@ async function hook(path: string, req: Request) {
     background(job);
     return json({ ok: true, started: true });
   }
+  if (path.endsWith('/giveaway')) {
+    const body = await req.json().catch(() => ({}));
+    return json({ ok: true, ...(await giveawayCreate(body)) });
+  }
+  if (path.endsWith('/giveaway-draw')) return json({ ok: true, drawn: await giveawayDraw() });
   if (path.endsWith('/announce')) {
     const body = await req.json().catch(() => ({}));
     const chId = c.discord_ch_announce || c.discord_ch_news;
@@ -745,7 +841,7 @@ async function hook(path: string, req: Request) {
 Deno.serve(async (req) => {
   const url = new URL(req.url);
   try {
-    if (/\/(register|news|sync|update|upgrade|announce|log|rebrand)$/.test(url.pathname)) return await hook(url.pathname, req);
+    if (/\/(register|news|sync|update|upgrade|announce|log|rebrand|giveaway|giveaway-draw)$/.test(url.pathname)) return await hook(url.pathname, req);
     if (req.method !== 'POST') return new Response('SYS Discord Bot läuft.', { status: 200 });
     const body = await req.text();
     if (!(await verifySig(req, body))) return new Response('Ungültige Signatur', { status: 401 });
