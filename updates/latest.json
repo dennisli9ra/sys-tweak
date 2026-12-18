@@ -1,9 +1,9 @@
 {
-  "version": "1.25.0",
-  "sha256": "b2f9b176bc3c4220ca4dfa6c882e69a9dff4a42d8342a13dfd00505d0a8472ec",
-  "size": 3308721,
+  "version": "1.26.0",
+  "sha256": "695cadc0af69bf14bbd4f372768b6f0d665051723f30e1edef3a4eeb442cdb09",
+  "size": 3221789,
   "minShell": 1,
-  "sig": "nnV0+kSPEzkE41OzF5WsZz2h4Jh+mARhsmn7dYR/Jlw4Nr+2Czc4zuwzz5Q55peKvE9lqowL64XG0q9KLZ9hCw==",
-  "created": "2026-12-18T03:07:07.544Z",
-  "notes": "SYS Tweak heißt jetzt SYS Essentials! Neuer Name überall: im Fenster, im Infobereich, in Meldungen, Verknüpfungen auf dem Desktop und im Startmenü und im Eintrag unter Apps. Deine Anmeldung, Configs, Backups und Einstellungen bleiben genau so, wie sie sind."
+  "sig": "rO69ZKwgFSJQPKgZ68ajdVurK/uccR2dIGMmidqk37tFPkw4LgcjTUPshg5Yz1Z7PN2hTbYFKccAYltEmY5/DA==",
+  "created": "2026-12-18T03:49:35.051Z",
+  "notes": "Großes Aufräum-Update: SYS Essentials ist schlanker und schneller. Neu: 11 fertige Designs (Weihnachten, Winter, Regen, Gewitter, Frühling, Sommer, Herbst, Halloween, Sternennacht, Synthwave) – auf Wunsch automatisch nach Jahreszeit –, Farben mit Verläufen und ein modernerer Look. Video-Studio rendert schneller: Grafikkarten-Encoder jetzt auch für AMD und Intel, schnellere Turbo-Einstellungen. Tweaks ausgemistet: Was keine messbaren FPS bringt, ist raus (bereits gesetzte Werte lassen sich mit einem Klick zurücksetzen). Entfernt: Maus & Tastatur, PC-Check und SYS Desk. Effekte und Hintergrund-Checks pausieren, sobald ein Spiel läuft."
 }
