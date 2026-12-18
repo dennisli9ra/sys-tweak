@@ -1,9 +1,9 @@
 {
-  "version": "1.24.2",
-  "sha256": "481f01302be61f70f28fd1358e705321c70d2c315203a4211e834aeffa7d8fb8",
-  "size": 3298368,
+  "version": "1.24.3",
+  "sha256": "bdde874e5c01b9eb11f5f6404c4cb034c07cfeafe99adfcb75667d2c881ec75e",
+  "size": 3305084,
   "minShell": 1,
-  "sig": "JXLeXHMWsPfQPPdh5Ci+OYIl9KDDgAalwu0Lyb+92nyGUwxWba8XgFHTKTkPW34oKvU70clL/LFQt3EuJCjjAg==",
-  "created": "2026-12-18T02:23:32.615Z",
-  "notes": "Sicherheit: Gesperrte Konten werden jetzt sofort abgemeldet (innerhalb von ca. 20 Sekunden) und sehen den Hinweis „Dieses Konto ist gesperrt“."
+  "sig": "gfQv+7VIhFZ6Ol6e6fxU5PMMaHsZ/KeeCu6uCsfdn2S41osG2NFmWBXFFRRBU2I4J+x8hbolzqc4wouGGyu/AA==",
+  "created": "2026-12-18T02:45:15.228Z",
+  "notes": "Team-Rollen: Owner, Management, Supporter – Supporter haben einen eigenen Team-Bereich. Sperren mit Dauer (1 Stunde bis dauerhaft) und Grund – der Grund wird beim Anmelden angezeigt, Sperren laufen automatisch ab. Beta Tester und Freund im Admin-Bereich vergeben. Neues Admin-Protokoll: jede Aktion wird gespeichert und in den Team-Kanal im Discord geschickt."
 }
