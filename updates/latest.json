@@ -1,9 +1,9 @@
 {
-  "version": "1.22.0",
-  "sha256": "0aa5d67a0c368d5c99f52044a50eacef49e37241a1c2f3c5103833ebee5a5426",
-  "size": 3156209,
+  "version": "1.23.0",
+  "sha256": "4c67b0993b362667deba156d5c0b45f5ab7965be42fb883b0d2a833549c030ea",
+  "size": 3172391,
   "minShell": 1,
-  "sig": "yjGFL8CsXsyn27iOI77Obj2Qc7Y6VzZG3SsppXKcfl/V2s79sHY3j2qGFujOwocBWkH9aARugdvhMiAABIV0AA==",
-  "created": "2026-12-17T21:46:14.908Z",
-  "notes": "Neu: Soundpack-Abteilung (FiveM Creator) – Schuss-Sounds für 21 Waffengruppen und ein eigener Headshot-Sound. Sound aus einer Datei oder direkt aus einem Video (MP4, WEBM, MOV …), Original anhören, zuschneiden mit Maximallänge-Markierung, Lautstärke, Ein-/Ausblenden, Normalisieren. Mit einem Klick in FiveM installieren. Waffenskins: Design-Bild für die ganze Waffe (von der Seite aufgelegt, verschiebbar/skalierbar, auf Wunsch auf beiden Seiten)."
+  "sig": "tHJp33hTXfDyOucUFBLU15AVmKp99jEkLsRQFw/vw8W4eU+mQIDD+nRBcNNohs7Mvla/XaW75VOVgeWY7foDCw==",
+  "created": "2026-12-18T00:59:06.236Z",
+  "notes": "Soundpack: voller Sound-Editor. Effekte (Tonhöhe, Bass, Mitten, Höhen, Wumms/Druck, Verzerrung, Dumpf/Schalldämpfer, Retro, Hall, Raumgröße, Echo, Rückwärts) mit 9 Vorlagen, Ebenen zum Übereinanderlegen (eigene Dateien/Videos oder GTA-Originale), Original-Sounds direkt bearbeiten, Live-Ergebnis mit Maximallänge, Vorher/Nachher anhören, kein Übersteuern mehr."
 }
