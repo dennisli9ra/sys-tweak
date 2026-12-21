@@ -1,9 +1,9 @@
 {
-  "version": "1.29.0",
-  "sha256": "d6529f29e09ace95420729c1087b77bdd5b07633ed65d2e8f6dc1b35adc83944",
-  "size": 3317947,
+  "version": "1.30.0",
+  "sha256": "b5e71aec64b4e644f1340875777daee2413640ab7fe7da64800d94c51eb8daad",
+  "size": 3334923,
   "minShell": 1,
-  "sig": "b5YNnsz+eTOkvV9JWyLSXrBZKaMhNaB4Gw3JfuGIDCSKns3iUl6alfbx/zBJYB+SUN+/myhpFE4kb3KcTyaPAg==",
-  "created": "2026-12-21T06:21:00.429Z",
-  "notes": "Himmel & Grafik: Neuer Bereich „Sonne & Mond“ – Sonnenhelligkeit, Sonnen-Schein, Sonnenlicht auf der Welt und Mond-Schein einstellbar. Neuer Knopf „Blendschutz“, damit Sonne und Mond im Spiel nicht mehr so grell leuchten."
+  "sig": "nxPnAZ30IHB9ihuTP6bTMTYS3in59I8mLrJg5Z3lCzM5PndSPdFqCPnkDTs6AXyu54yx1TG031ZtXtgS+51jCA==",
+  "created": "2026-12-21T06:56:59.038Z",
+  "notes": "Himmel & Grafik: Reiter „Sonne/Mond“ mit allen Reglern, Farben für Sonne, Sonnen-Schein, Sonnenlicht und Mond, Sonnenlicht bis 10 %. Mondbild und eigenes Wolkenbild verschieben und zoomen. Warnung, wenn mehrere Mods im mods-Ordner den Himmel/Mond ersetzen – mit Knopf zum Deaktivieren."
 }
