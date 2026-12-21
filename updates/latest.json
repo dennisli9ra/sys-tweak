@@ -1,9 +1,9 @@
 {
-  "version": "1.28.7",
-  "sha256": "fe05a79260f02b8380514d7a8c2d74311c125d664d43b3d0306a13dbad270224",
-  "size": 3311138,
+  "version": "1.28.8",
+  "sha256": "cda6b2ff6fb7b036db58d1ce6cb360774fa8bf26b69085d94f35459624bad145",
+  "size": 3311997,
   "minShell": 1,
-  "sig": "/DUk23bw2jo1qmOSyUh7+1EwBFC9HCZtu1Jipib4SkXSu1X7g1IK85+H8PVJwELjXjLiGtvRH39XaUPsL+uADA==",
-  "created": "2026-12-21T03:54:29.231Z",
-  "notes": "Update 1.28.7: Himmel & Grafik: Neuer FPS-Boost für NVEs und Grafik-Packs, jeder Teil einzeln schaltbar. Der Lichter-Boost schaltet ferne Laternen, Lichtkegel, Coronas, Partikel-Lichter und Lichter in Spiegelungen aus. Der Effekte-Boost schaltet Unschärfe, Bewegungsunschärfe, Lichtstrahlen und Linsen-Effekte aus. Der Schatten-Boost schaltet Schatten von Lampen aus und kürzt die Sonnenschatten. Dazu gibt es den Knopf „Alles für maximale FPS“. Außerdem: Mond im Spiel immer sichtbar, Wetter-Auswahl in der Vorschau und eine Vorschau wie im Spiel. Low Render senkt nur noch ferne Details, nichts verschwindet mehr direkt vor dir."
+  "sig": "0sYRDVNmXrSo6Byl2L61g7ZXud7+bNpZgfmjkuruP6ZSdna/m2+s8aJB+JwkmGhRQqEVOVd/Q/NxTvTDdY0GBw==",
+  "created": "2026-12-21T05:32:00.023Z",
+  "notes": "Update 1.28.8: Community: Teilen funktioniert wieder. Bisher kam bei jeder Mod „Das ist keine gültige Mod-Datei“. Geteilte Waffenskins, Himmel und Minimaps erscheinen jetzt auch automatisch mit Bild im Discord in #galerie. Enthalten ist alles aus 1.28.7: FPS-Boost, Mond immer sichtbar, Vorschau wie im Spiel und Low Render nur für ferne Details."
 }
