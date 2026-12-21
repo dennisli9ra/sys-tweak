@@ -177,7 +177,7 @@ async function setup(guild: string, token: string | null) {
   const readOnly = [{ id: everyone, type: 0, allow: perm(P.VIEW, P.HISTORY, P.ADD_REACT), deny: perm(P.SEND, P.THREADS) }, ...teamAllow()];
   const open = [{ id: everyone, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.EMBED, P.ATTACH, P.ADD_REACT, P.SLASH), deny: '0' }];
   // Verifizierung: Wer schon auf dem Server ist, bekommt einmalig automatisch „Member“, damit niemand ausgesperrt wird.
-  // Danach sehen Neue nur Willkommen, Regeln und Verify, bis sie auf „Verifizieren“ klicken.
+  // Danach sehen Neue nur #verify, bis sie auf „Verifizieren“ klicken – dann alle Kanäle ihrer Rollen.
   let gate = false;
   {
     const c0 = await cfg();
@@ -200,7 +200,7 @@ async function setup(guild: string, token: string | null) {
         gate = true;
         log.push(n ? `${n} bestehende Mitglieder automatisch verifiziert` : 'Verifizierung aktiv');
       } catch (e) {
-        log.push('Verifizierung: Mitgliederliste nicht lesbar (Server Members Intent aus) – Kanäle bleiben vorerst für alle sichtbar');
+        log.push('⚠️ Verifizierung NICHT aktiv: Der Bot darf die Mitgliederliste nicht lesen. Im Discord Developer Portal › Bot › „Server Members Intent“ einschalten und /setup nochmal ausführen. Bis dahin bleiben alle Kanäle für alle sichtbar.');
       }
     }
   }
@@ -226,16 +226,19 @@ async function setup(guild: string, token: string | null) {
 
   let existing = await dc('GET', `/guilds/${guild}/channels`);
   const find = (names: string[], type: number) => existing.find((c: any) => c.type === type && names.includes(c.name));
+  const managed = new Set<string>(); // Kanäle, die /setup selbst verwaltet
   const cat = async (name: string, overwrites: unknown[], legacy: string[] = []) => {
     const f = find([name, ...legacy], 4);
     if (f) {
       await dc('PATCH', `/channels/${f.id}`, { name, permission_overwrites: overwrites }, 'SYS Setup');
       if (f.name !== name) log.push(`Kategorie ${f.name} → ${name}`);
+      managed.add(f.id);
       return f.id;
     }
     const c = await dc('POST', `/guilds/${guild}/channels`, { name, type: 4, permission_overwrites: overwrites }, 'SYS Setup');
     existing = [...existing, c];
     log.push(`Kategorie ${name}`);
+    managed.add(c.id);
     return c.id;
   };
   const ch = async (name: string, parent: string, overwrites: unknown[], topic = '', legacy: string[] = []) => {
@@ -243,17 +246,19 @@ async function setup(guild: string, token: string | null) {
     if (f) {
       await dc('PATCH', `/channels/${f.id}`, { name, parent_id: parent, topic, permission_overwrites: overwrites }, 'SYS Setup');
       if (f.name !== name) log.push(`#${f.name} → #${name}`);
+      managed.add(f.id);
       return { id: f.id, fresh: false };
     }
     const c = await dc('POST', `/guilds/${guild}/channels`, { name, type: 0, parent_id: parent, topic, permission_overwrites: overwrites }, 'SYS Setup');
     existing = [...existing, c];
     log.push(`#${name}`);
+    managed.add(c.id);
     return { id: c.id, fresh: true };
   };
 
   const cInfo = await cat('╭ SYS ESSENTIALS', readOnly, ['╭ SYS TWEAK']);
-  const welcome = await ch('👋・willkommen', cInfo, readOnly, 'Willkommen bei SYS ESSENTIALS');
-  const rules = await ch('📜・regeln', cInfo, readOnly, 'Regeln');
+  const welcome = await ch('👋・willkommen', cInfo, readOnlyG, 'Willkommen bei SYS ESSENTIALS');
+  const rules = await ch('📜・regeln', cInfo, readOnlyG, 'Regeln');
   const announce = await ch('📣・ankündigungen', cInfo, readOnlyG, 'Ankündigungen und News aus SYS Essentials');
   const prices = await ch('💎・preise', cInfo, readOnlyG, 'Preise und Aktionen');
   // #news ist in #ankündigungen aufgegangen
@@ -269,6 +274,7 @@ async function setup(guild: string, token: string | null) {
   await ch('🆘・hilfe', cCom, openG, 'Fragen zu SYS Essentials');
   await ch('💡・feedback', cCom, openG, 'Ideen, Wünsche und Kritik zu SYS Essentials – wir lesen alles');
   const giveaway = await ch('🎉・giveaway', cCom, readOnlyG, 'Gewinnspiele – mitmachen per Knopf');
+  const galerie = await ch('🖼️・galerie', cCom, readOnlyG, 'Alles, was mit SYS Essentials gebaut und in der Community geteilt wird – kommt automatisch');
   const cCust = await cat('╭ CUSTOMER', only(R.customer), ['╭ PREMIUM']);
   await ch('💎・customer-chat', cCust, only(R.customer), 'Nur für Customer', ['💎・premium-chat']);
   const cBeta = await cat('╭ BETA', only(R.beta));
@@ -284,8 +290,9 @@ async function setup(guild: string, token: string | null) {
       await dc('DELETE', `/channels/${f.id}`, undefined, 'Zusammengelegt').catch(() => {});
       log.push(`#${old} entfernt (war leer)`);
     } else {
-      if (!cArchiv) cArchiv = await cat('╭ ARCHIV', readOnly);
-      await dc('PATCH', `/channels/${f.id}`, { parent_id: cArchiv, permission_overwrites: readOnly }, 'Zusammengelegt').catch(() => {});
+      if (!cArchiv) cArchiv = await cat('╭ ARCHIV', readOnlyG);
+      await dc('PATCH', `/channels/${f.id}`, { parent_id: cArchiv, permission_overwrites: readOnlyG }, 'Zusammengelegt').catch(() => {});
+      managed.add(f.id);
       log.push(`#${old} ins Archiv verschoben`);
     }
   }
@@ -343,6 +350,13 @@ async function setup(guild: string, token: string | null) {
     embeds: [embed('✅ Verifizieren', [
       '**Klick unten auf „Verifizieren“** – dann bist du **Member** und siehst alle Kanäle.',
       '',
+      '**Mit dem Klick akzeptierst du unsere Regeln:**',
+      '1. Respektvoll bleiben – kein Hate, keine Beleidigungen.',
+      '2. Keine Cheats, Spoofer oder Cracks – auch nicht als Link.',
+      '3. Keine Keys weiterverkaufen oder teilen.',
+      '4. Werbung nur mit Erlaubnis vom Team.',
+      '5. Support nur über Tickets.',
+      '',
       '**Du nutzt SYS Essentials?** Verbinde zusätzlich dein Konto, dann kommen Customer-, Beta- und Team-Rollen automatisch:',
       '1. In SYS Essentials › **Einstellungen** › **Discord verbinden** › **Code erzeugen**',
       '2. Hier `/verify DEINCODE` eingeben',
@@ -390,6 +404,26 @@ async function setup(guild: string, token: string | null) {
   try {
     await dc('PATCH', `/guilds/${guild}/channels`, [welcome, rules, announce, prices, updates, rolesCh, verify].map((x, i) => ({ id: x.id, position: i })), 'SYS Setup');
   } catch (_) { /* Reihenfolge optional */ }
+  // Alle anderen Kanäle (nicht von /setup, z. B. „Allgemein“, Sprachkanäle) ebenfalls erst nach dem Klick zeigen
+  if (gate) {
+    let n = 0;
+    const all = await dc('GET', `/guilds/${guild}/channels`).catch(() => []);
+    for (const c of all || []) {
+      if (managed.has(c.id) || c.id === verify.id) continue;
+      const ow = c.permission_overwrites || [];
+      const e = ow.find((x: any) => x.id === everyone);
+      const eAllow = e ? BigInt(e.allow) : 0n, eDeny = e ? BigInt(e.deny) : 0n;
+      if (eDeny & P.VIEW) continue; // schon versteckt (Tickets, Team …)
+      const m = ow.find((x: any) => x.id === R.member);
+      const next = [
+        { id: everyone, type: 0, allow: String(eAllow & ~P.VIEW), deny: String(eDeny | P.VIEW) },
+        { id: R.member, type: 0, allow: String((m ? BigInt(m.allow) : 0n) | eAllow | P.VIEW), deny: String((m ? BigInt(m.deny) : 0n) & ~P.VIEW) },
+        ...ow.filter((x: any) => x.id !== everyone && x.id !== R.member),
+      ];
+      try { await dc('PATCH', `/channels/${c.id}`, { permission_overwrites: next }, 'Verifizierung: erst nach Klick sichtbar'); n++; } catch (_) { /* ohne Rechte überspringen */ }
+    }
+    if (n) log.push(`${n} weitere Kanäle (z. B. Allgemein) sind jetzt erst nach „Verifizieren“ sichtbar`);
+  }
   await upsert(prices, { embeds: [
     embed('💎 Preise', [
       'Ein Key schaltet **alle Premium-Funktionen** frei: FPS-Check, Video-Studio, FiveM Creator (Waffenskins, Soundpacks, Himmel & Grafik, Minimap) und das Teilen in der Community.',
@@ -465,8 +499,9 @@ async function setup(guild: string, token: string | null) {
     discord_role_owner: R.owner, discord_role_mgmt: R.mgmt, discord_role_support: R.support, discord_role_beta: R.beta,
     discord_role_customer: R.customer, discord_role_friend: R.friend,
     discord_ch_news: news.id, discord_ch_updates: updates.id, discord_cat_tickets: cTickets, discord_ch_announce: announce.id,
-    discord_ch_adminlog: adminLog.id, discord_ch_beta: beta.id, discord_ch_giveaway: giveaway.id, discord_ch_verify: verify.id,
+    discord_ch_adminlog: adminLog.id, discord_ch_beta: beta.id, discord_ch_giveaway: giveaway.id, discord_ch_verify: verify.id, discord_ch_gallery: galerie.id,
   });
+  if (galerie.fresh) background(galleryBackfill(galerie.id).catch(() => {}));
   const cur = await cfg();
   if (!cur.ticket_url) await setCfg({ ticket_url: `https://discord.com/channels/${guild}/${tickets.id}` });
   let sync = '';
@@ -754,6 +789,39 @@ async function interaction(i: any): Promise<Response> {
 }
 
 // ---------------------------------------------------------------- Hooks aus der Datenbank (News, stündlicher Abgleich) und Befehle registrieren
+// ---------------------------------------------------------------- Community-Galerie → #galerie (automatisch)
+const GALLERY_KIND: Record<string, [string, number]> = {
+  weaponskin: ['🔫 Waffenskin', 0xe5484d], soundpack: ['🔊 Soundpack', 0x3aa6ff], minimap: ['🗺️ Minimap', 0x46d17d],
+  radar: ['📡 Radar', 0x46d17d], sky: ['🌌 Himmel & Grafik', 0xb07cff], other: ['📦 Sonstiges', COLOR],
+};
+const galleryPublic = (p: string) => `${SB_URL}/storage/v1/object/public/gallery/${p.split('/').map(encodeURIComponent).join('/')}`;
+async function galleryPost(channel: string, id: number) {
+  const g = await rpc('st_discord_gallery_get', { p_id: id });
+  if (!g || g.status !== 'live' || g.discord_msg) return false;
+  const [label, color] = GALLERY_KIND[g.kind] || GALLERY_KIND.other;
+  const e: Record<string, unknown> = {
+    title: `${label}: ${String(g.title).slice(0, 200)}`,
+    description: [g.description ? String(g.description).slice(0, 1500) : '', '', `Von **${g.username || 'unbekannt'}** · Laden und liken in **SYS Essentials › Community**`].join('\n').trim(),
+    color, timestamp: g.created_at, footer: { text: 'SYS ESSENTIALS · Community', icon_url: ICON },
+  };
+  if (g.preview_path) e.image = { url: galleryPublic(g.preview_path) };
+  const m = await dc('POST', `/channels/${channel}/messages`, { embeds: [e], allowed_mentions: { parse: [] } });
+  await rpc('st_discord_gallery_set_msg', { p_id: g.id, p_msg: m.id });
+  return true;
+}
+async function galleryRemove(channel: string, id: number) {
+  const g = await rpc('st_discord_gallery_get', { p_id: id });
+  if (!g || !g.discord_msg) return false;
+  await dc('DELETE', `/channels/${channel}/messages/${g.discord_msg}`, undefined, 'Community-Eintrag entfernt').catch(() => {});
+  await rpc('st_discord_gallery_set_msg', { p_id: g.id, p_msg: null });
+  return true;
+}
+/** Neuer Kanal: die letzten 25 Einträge (älteste zuerst) nachholen */
+async function galleryBackfill(channel: string) {
+  const ids = await rpc('st_discord_gallery_backlog', {});
+  for (const id of ids || []) await galleryPost(channel, Number(id)).catch(() => {});
+}
+
 async function hook(path: string, req: Request) {
   const c = await cfg();
   const secret = req.headers.get('x-sys-secret') || new URL(req.url).searchParams.get('secret') || '';
@@ -779,6 +847,14 @@ async function hook(path: string, req: Request) {
       await setCfg({ discord_news_last: String(n.id) });
     }
     return json({ ok: true, posted: (list || []).length });
+  }
+  if (path.endsWith('/gallery')) {
+    const body = await req.json().catch(() => ({}));
+    if (!c.discord_ch_gallery) return json({ ok: false, error: 'Erst /setup im Discord ausführen.' });
+    const id = Number(body.id);
+    if (!id) return json({ ok: false });
+    const done = body.action === 'remove' ? await galleryRemove(c.discord_ch_gallery, id) : await galleryPost(c.discord_ch_gallery, id);
+    return json({ ok: true, done });
   }
   if (path.endsWith('/sync')) return json({ ok: true, result: await syncAll() });
   if (path.endsWith('/rebrand')) {
@@ -841,7 +917,7 @@ async function hook(path: string, req: Request) {
 Deno.serve(async (req) => {
   const url = new URL(req.url);
   try {
-    if (/\/(register|news|sync|update|upgrade|announce|log|rebrand|giveaway|giveaway-draw)$/.test(url.pathname)) return await hook(url.pathname, req);
+    if (/\/(register|news|sync|update|upgrade|announce|log|rebrand|giveaway|giveaway-draw|gallery)$/.test(url.pathname)) return await hook(url.pathname, req);
     if (req.method !== 'POST') return new Response('SYS Discord Bot läuft.', { status: 200 });
     const body = await req.text();
     if (!(await verifySig(req, body))) return new Response('Ungültige Signatur', { status: 401 });
