@@ -265,6 +265,7 @@ async function setup(guild: string, token: string | null) {
   const welcome = await ch('👋・willkommen', cInfo, readOnlyG, 'Willkommen bei SYS ESSENTIALS');
   const rules = await ch('📜・regeln', cInfo, readOnlyG, 'Regeln');
   const announce = await ch('📣・ankündigungen', cInfo, readOnlyG, 'Ankündigungen und News aus SYS Essentials');
+  const about = await ch('🖥️・sys-essentials', cInfo, readOnlyG, 'Was SYS Essentials alles kann');
   const prices = await ch('💎・preise', cInfo, readOnlyG, 'Preise und Aktionen');
   // #news ist in #ankündigungen aufgegangen
   const oldNews = find(['📢・news'], 0);
@@ -289,6 +290,11 @@ async function setup(guild: string, token: string | null) {
     ...teamAllow([P.MANAGE_MSG, P.MENTION_ALL]),
   ], 'Neues für Beta Tester – nur lesen');
   const beta = await ch('🧪・beta', cBeta, only(R.beta), 'Neue Funktionen zuerst testen – Feedback und Fehler (mit Screenshot und Version) hier rein');
+  const betaBugs = await ch('🧪・beta-bugs', cBeta, [
+    { id: everyone, type: 0, allow: '0', deny: perm(P.VIEW) },
+    { id: R.beta, type: 0, allow: perm(P.VIEW, P.SEND, P.HISTORY, P.EMBED, P.ATTACH, P.ADD_REACT, P.SLASH, P.THREADS, 1n << 35n), deny: '0' },
+    ...teamAllow([P.MANAGE_MSG, P.MANAGE_THREADS, P.THREADS, 1n << 35n]),
+  ], 'Bugs aus der Beta melden – mit Version, Schritten und Screenshot oder Video', ['🐞・beta-bugs']);
   // Zusammengelegte Kanäle: leer → löschen, sonst schreibgeschützt ins Archiv
   let cArchiv: string | null = null;
   for (const old of ['📈・fps-flex', '🎬・clips', '🐞・bugs']) {
@@ -407,7 +413,50 @@ async function setup(guild: string, token: string | null) {
       { color: 0x8a8a94, title: '👤 Member', description: '**Discord:** alle Community-Kanäle – einmal in #verify auf „Verifizieren“ klicken.\n**Tool:** Free-Version.' },
     ] });
   }
+  // Vorstellung: was SYS Essentials anbietet
+  await upsert(about, { embeds: [embed('🖥️ Das ist SYS Essentials', [
+    '**Mehr FPS, dein eigener Style und alles für FiveM – in einem Tool.** ⚡',
+    'SYS Essentials passt jede Optimierung an deine Hardware an. Alles lässt sich mit einem Klick zurücknehmen.',
+    '',
+    '🚀 **Leistung & FPS**',
+    '• Windows-, Dienste- und Prozess-Tweaks – nur was messbar etwas bringt',
+    '• 🎮 FiveM- & Fortnite-Boost in 4 Stufen (Leicht bis Ultra)',
+    '• 🔍 FPS-Check: findet, was deinen PC wirklich ausbremst (z. B. falsches Monitorkabel oder XMP aus)',
+    '• 📊 FPS-Messung vorher/nachher, 🧹 Aufräumen, 🌐 Netzwerk & Ping',
+    '• ⚙️ Auto-Boost beim Spielstart + Overlay',
+    '• 🖥️ Farbe & Monitor: Farbprofile wie in der NVIDIA-Systemsteuerung',
+    '',
+    '🎨 **FiveM Creator**',
+    '• 🗺️ Minimap Creator – eigene Karte & Radar-Design',
+    '• 🔫 Waffenskins – deine eigenen Skins',
+    '• 🔊 Soundpack – eigene Schuss- & Headshot-Sounds',
+    '• 🌅 Himmel & Grafik – NVEs bearbeiten, Sonne, Mond, Wolken & FPS-Boost',
+    '• 🎬 Video-Studio – Clips mit KI flüssiger, schärfer und bis 4K',
+    '',
+    '🌍 **Community**',
+    '• Waffenskins, Soundpacks, Himmel & Minimaps von anderen mit einem Klick installieren – und deine eigenen teilen',
+    `• 🖼️ Alles Geteilte landet automatisch in <#${galerie.id}>`,
+    '',
+    '🛡️ **Sicher**',
+    'SYS Essentials schaltet bewusst **nicht** ab: Defender, Firewall, Windows Update, Anti-Cheat & Co. Nichts, was deinen PC unsicher macht.',
+    '',
+    `💎 Preise findest du in <#${prices.id}>`,
+    '🎁 Freunde einladen = **+7 Tage Premium**, sobald dein Freund Premium holt',
+    '❓ Fragen? Öffne einfach ein Ticket.',
+  ].join('\n'), { thumbnail: { url: LOGO } })] });
   {
+    await upsert(betaBugs, { embeds: [embed('🐞 Bug melden', [
+      'Hier können alle Beta Tester Fehler melden – **Bilder und Videos sind erlaubt**.',
+      '',
+      '**So hilft uns dein Bericht am meisten:**',
+      '1. **Version** (SYS Essentials › Einstellungen, z. B. 1.28.7)',
+      '2. **Wo:** Seite oder Funktion (z. B. Waffenskins, Soundpack, Himmel & Grafik)',
+      '3. **Was passiert** und **was du erwartet hast**',
+      '4. **Schritte**, mit denen es wieder passiert',
+      '5. **Screenshot oder Video** – im Spiel und im Tool',
+      '',
+      'Ein Bug pro Nachricht. Für längere Gespräche bitte einen Thread unter deiner Nachricht starten.',
+    ].join('\n'))] });
     await upsert(teamInfo, { embeds: [embed('📖 Team-Infos', [
       '**Supporter**',
       '• Tickets beantworten und schließen, freundlich bleiben',
@@ -439,7 +488,7 @@ async function setup(guild: string, token: string | null) {
   }
   // Reihenfolge im Info-Bereich
   try {
-    await dc('PATCH', `/guilds/${guild}/channels`, [welcome, rules, announce, prices, updates, rolesCh, verify].map((x, i) => ({ id: x.id, position: i })), 'SYS Setup');
+    await dc('PATCH', `/guilds/${guild}/channels`, [welcome, rules, announce, about, prices, updates, rolesCh, verify].map((x, i) => ({ id: x.id, position: i })), 'SYS Setup');
   } catch (_) { /* Reihenfolge optional */ }
   // Alle anderen Kanäle (nicht von /setup, z. B. „Allgemein“, Sprachkanäle) ebenfalls erst nach dem Klick zeigen
   if (gate) {
