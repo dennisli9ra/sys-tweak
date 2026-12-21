@@ -31,6 +31,7 @@ const P = {
   KICK: 1n << 1n, BAN: 1n << 2n, ADMIN: 1n << 3n, MANAGE_CH: 1n << 4n, ADD_REACT: 1n << 6n, AUDIT: 1n << 7n, VIEW: 1n << 10n, SEND: 1n << 11n,
   MANAGE_MSG: 1n << 13n, EMBED: 1n << 14n, ATTACH: 1n << 15n, HISTORY: 1n << 16n, MENTION_ALL: 1n << 17n, MANAGE_NICK: 1n << 27n,
   SLASH: 1n << 31n, MANAGE_THREADS: 1n << 34n, THREADS: 1n << 38n, MODERATE: 1n << 40n,
+  PRIO_SPEAK: 1n << 8n, STREAM: 1n << 9n, CONNECT: 1n << 20n, SPEAK: 1n << 21n, MUTE: 1n << 22n, DEAFEN: 1n << 23n, MOVE: 1n << 24n, VAD: 1n << 25n,
 };
 const perm = (...b: bigint[]) => b.reduce((a, x) => a | x, 0n).toString();
 
@@ -134,12 +135,16 @@ async function imageData(url: string) {
 const ROLE_DEFS = [
   // Schlüssel, Name, Farbe, getrennt anzeigen, Rechte, alte Namen
   ['owner', '👑 Owner', 0xffd60a, true, perm(P.ADMIN), ['Owner']],
-  ['mgmt', '🛡️ Management', 0xe5484d, true, perm(P.KICK, P.BAN, P.MANAGE_CH, P.AUDIT, P.MANAGE_MSG, P.MENTION_ALL, P.MANAGE_NICK, P.MANAGE_THREADS, P.MODERATE), ['SYS Team', 'Management']],
-  ['support', '🧰 Supporter', 0x3aa6ff, true, perm(P.MANAGE_MSG, P.MANAGE_NICK, P.MANAGE_THREADS, P.MODERATE), ['Supporter']],
+  ['mgmt', '🛡️ Management', 0xe5484d, true, perm(P.KICK, P.BAN, P.MANAGE_CH, P.AUDIT, P.MANAGE_MSG, P.MENTION_ALL, P.MANAGE_NICK, P.MANAGE_THREADS, P.MODERATE, P.MOVE, P.MUTE, P.DEAFEN), ['SYS Team', 'Management']],
+  ['support', '🧰 Supporter', 0x3aa6ff, true, perm(P.MANAGE_MSG, P.MANAGE_NICK, P.MANAGE_THREADS, P.MODERATE, P.MOVE, P.MUTE), ['Supporter']],
   ['beta', '🧪 Beta Tester', 0xb07cff, true, '0', ['Beta Tester']],
   ['customer', '💎 Customer', 0xd9d9de, true, '0', ['SYS Premium', 'Customer']],
   ['friend', '🤝 Freund', 0x46d17d, true, '0', ['Freund']],
   ['member', '👤 Member', 0x8a8a94, false, '0', ['SYS Member', 'Member']],
+  // Call-Keys: Wer den Key hat, darf in den passenden Team-Call (und kann dorthin verschoben werden)
+  ['key_support', '🔑 Support Call Key', 0x3aa6ff, false, '0', []],
+  ['key_mgmt', '🔑 Management Call Key', 0xe5484d, false, '0', []],
+  ['key_owner', '🔑 Owner Call Key', 0xffd60a, false, '0', []],
 ] as const;
 
 async function setup(guild: string, token: string | null) {
@@ -167,7 +172,7 @@ async function setup(guild: string, token: string | null) {
     const mem = await dc('GET', `/guilds/${guild}/members/${me.id}`);
     const all = await dc('GET', `/guilds/${guild}/roles`);
     const top = Math.max(...all.filter((r: any) => mem.roles.includes(r.id)).map((r: any) => r.position));
-    const order = ['owner', 'mgmt', 'support', 'beta', 'customer', 'friend', 'member'];
+    const order = ['owner', 'mgmt', 'support', 'beta', 'customer', 'friend', 'member', 'key_owner', 'key_mgmt', 'key_support'];
     const body = order.map((k, i) => ({ id: R[k], position: Math.max(1, top - 1 - i) }));
     await dc('PATCH', `/guilds/${guild}/roles`, body, 'SYS Setup');
   } catch (e) { log.push('Reihenfolge der Rollen bitte von Hand prüfen'); }
@@ -278,6 +283,11 @@ async function setup(guild: string, token: string | null) {
   const cCust = await cat('╭ CUSTOMER', only(R.customer), ['╭ PREMIUM']);
   await ch('💎・customer-chat', cCust, only(R.customer), 'Nur für Customer', ['💎・premium-chat']);
   const cBeta = await cat('╭ BETA', only(R.beta));
+  const betaAnnounce = await ch('📣・beta-announce', cBeta, [
+    { id: everyone, type: 0, allow: '0', deny: perm(P.VIEW) },
+    { id: R.beta, type: 0, allow: perm(P.VIEW, P.HISTORY, P.ADD_REACT), deny: perm(P.SEND, P.THREADS) },
+    ...teamAllow([P.MANAGE_MSG, P.MENTION_ALL]),
+  ], 'Neues für Beta Tester – nur lesen');
   const beta = await ch('🧪・beta', cBeta, only(R.beta), 'Neue Funktionen zuerst testen – Feedback und Fehler (mit Screenshot und Version) hier rein');
   // Zusammengelegte Kanäle: leer → löschen, sonst schreibgeschützt ins Archiv
   let cArchiv: string | null = null;
@@ -306,6 +316,28 @@ async function setup(guild: string, token: string | null) {
   await ch('💬・team-chat', cTeam, teamOnly, 'Nur fürs Team');
   const adminLog = await ch('📋・admin-log', cTeam, teamRead, 'Alles, was im Admin-Bereich passiert – automatisch');
   await ch('🛡️・management', cTeam, mgmtOnly, 'Nur Owner und Management');
+  // Team-Calls: nur die passenden Team-Rollen dürfen rein und Leute verschieben; mit Call-Key darf man auch rein
+  const vc = async (name: string, parent: string, overwrites: unknown[], legacy: string[] = []) => {
+    const f = find([name, ...legacy], 2);
+    if (f) { await dc('PATCH', `/channels/${f.id}`, { name, parent_id: parent, permission_overwrites: overwrites }, 'SYS Setup'); if (f.name !== name) log.push(`${f.name} → ${name}`); managed.add(f.id); return f.id; }
+    const c = await dc('POST', `/guilds/${guild}/channels`, { name, type: 2, parent_id: parent, permission_overwrites: overwrites }, 'SYS Setup');
+    existing = [...existing, c];
+    log.push(`Sprachkanal ${name}`);
+    managed.add(c.id);
+    return c.id;
+  };
+  const callOw = (team: string[], key: string) => [
+    { id: everyone, type: 0, allow: '0', deny: perm(P.VIEW, P.CONNECT) },
+    ...team.map((id) => ({ id, type: 0, allow: perm(P.VIEW, P.CONNECT, P.SPEAK, P.STREAM, P.VAD, P.PRIO_SPEAK, P.MOVE, P.MUTE, P.DEAFEN), deny: '0' })),
+    { id: key, type: 0, allow: perm(P.VIEW, P.CONNECT, P.SPEAK, P.STREAM, P.VAD), deny: '0' },
+  ];
+  const cCalls = await cat('╭ TEAM CALLS', [
+    { id: everyone, type: 0, allow: '0', deny: perm(P.VIEW, P.CONNECT) },
+    ...[R.owner, R.mgmt, R.support, R.key_support, R.key_mgmt, R.key_owner].map((id) => ({ id, type: 0, allow: perm(P.VIEW), deny: '0' })),
+  ]);
+  await vc('🧰・support-call', cCalls, callOw([R.owner, R.mgmt, R.support], R.key_support), ['🔊・support-call']);
+  await vc('🛡️・management-call', cCalls, callOw([R.owner, R.mgmt], R.key_mgmt), ['🔊・management-call']);
+  await vc('👑・owner-call', cCalls, callOw([R.owner], R.key_owner), ['🔊・owner-call']);
 
   const post = async (channel: { id: string; fresh: boolean }, msg: unknown) => { if (channel.fresh) await dc('POST', `/channels/${channel.id}/messages`, msg); };
   // Vorhandene Bot-Nachricht auf den neuen Stand bringen (sonst neu schreiben)
@@ -385,6 +417,11 @@ async function setup(guild: string, token: string | null) {
       '**Management**',
       '• Keys erstellen (Bezahlung im Ticket klären), Laufzeiten, dauerhafte Sperren',
       '• Beta Tester & Freund im Tool vergeben – die Discord-Rolle kommt automatisch',
+      '',
+      '**Team-Calls & Call-Keys**',
+      '• 🧰 support-call: Supporter, Management, Owner · 🛡️ management-call: Management, Owner · 👑 owner-call: nur Owner',
+      '• Ihr dürft Leute in eure Calls verschieben. Wer kein Team ist, braucht dafür den passenden Key: 🔑 Support Call Key, 🔑 Management Call Key oder 🔑 Owner Call Key – Rolle geben, reinmoven, danach wieder wegnehmen.',
+      '• Wichtiges für Beta Tester kommt in #📣・beta-announce (nur das Team schreibt dort).',
       '',
       '**Preise**',
       '• 1 Woche 5 € · 1 Monat 10 € · Lifetime 15 €',
