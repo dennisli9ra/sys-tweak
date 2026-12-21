@@ -1,9 +1,9 @@
 {
-  "version": "1.26.0",
-  "sha256": "695cadc0af69bf14bbd4f372768b6f0d665051723f30e1edef3a4eeb442cdb09",
-  "size": 3221789,
+  "version": "1.28.1",
+  "sha256": "dff741c27760bb6a98c51133e5fe278fe407bdcbde44a04378122585a53975e9",
+  "size": 3293230,
   "minShell": 1,
-  "sig": "rO69ZKwgFSJQPKgZ68ajdVurK/uccR2dIGMmidqk37tFPkw4LgcjTUPshg5Yz1Z7PN2hTbYFKccAYltEmY5/DA==",
-  "created": "2026-12-18T03:49:35.051Z",
-  "notes": "Großes Aufräum-Update: SYS Essentials ist schlanker und schneller. Neu: 11 fertige Designs (Weihnachten, Winter, Regen, Gewitter, Frühling, Sommer, Herbst, Halloween, Sternennacht, Synthwave) – auf Wunsch automatisch nach Jahreszeit –, Farben mit Verläufen und ein modernerer Look. Video-Studio rendert schneller: Grafikkarten-Encoder jetzt auch für AMD und Intel, schnellere Turbo-Einstellungen. Tweaks ausgemistet: Was keine messbaren FPS bringt, ist raus (bereits gesetzte Werte lassen sich mit einem Klick zurücksetzen). Entfernt: Maus & Tastatur, PC-Check und SYS Desk. Effekte und Hintergrund-Checks pausieren, sobald ein Spiel läuft."
+  "sig": "Klca9/R/nhmMd4fuka8JGbPESlyiilg7ZCLqwb7bj7j26SpHAynK7+/yLFqHuckHN8QYHLgPLmJ+EWrZucTRCw==",
+  "created": "2026-12-21T02:51:43.059Z",
+  "notes": "Update 1.28.1: Waffenskins: Bilder, Texte und Designs erscheinen im Spiel jetzt in voller Farbe. Bisher hat die Tint-Palette der Waffe sie fast schwarz gemacht. Die Vorschau zeigt die Waffe so dunkel wie im Spiel, Logos werden auf Wunsch matt gedruckt. Aufsätze: Was du im Tool anhakst, ist im Spiel fest an der Waffe, also Schalldämpfer, Lampe, Visier und Griff oder ein erweitertes Magazin statt des Standard-Magazins. Soundpack: Das Tool nutzt immer die Original-GTA-Sounds als Grundlage. Es sichert sie beim ersten Öffnen und warnt, wenn die Dateien im GTA-Ordner schon verändert sind. Himmel & Grafik: „Low Render“ für mehr FPS, mit Sichtweite, Details, Schatten, Spiegelungen und dunklen Bergen in der Ferne."
 }
