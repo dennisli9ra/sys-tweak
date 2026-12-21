@@ -1,9 +1,9 @@
 {
-  "version": "1.28.9",
-  "sha256": "406d33aa4318676d4aa0998041dbf8cb2e3d33cf7f7ab9b22665403e33b6f4e6",
-  "size": 3314986,
+  "version": "1.29.0",
+  "sha256": "d6529f29e09ace95420729c1087b77bdd5b07633ed65d2e8f6dc1b35adc83944",
+  "size": 3317947,
   "minShell": 1,
-  "sig": "geH+GxeByuTAiAVVfdWbN85OuyqLnt1teEbt0oAQLbuvM0StOcExBO1qhWYxSOozBhYQdtMv6IOrDApD4+ukAw==",
-  "created": "2026-12-21T05:46:25.999Z",
-  "notes": "Radar-Design: Die Karte im Radar ist nicht mehr durchsichtig (keine Masken mehr, Bilder werden vorher zugeschnitten). Radar einmal neu exportieren."
+  "sig": "b5YNnsz+eTOkvV9JWyLSXrBZKaMhNaB4Gw3JfuGIDCSKns3iUl6alfbx/zBJYB+SUN+/myhpFE4kb3KcTyaPAg==",
+  "created": "2026-12-21T06:21:00.429Z",
+  "notes": "Himmel & Grafik: Neuer Bereich „Sonne & Mond“ – Sonnenhelligkeit, Sonnen-Schein, Sonnenlicht auf der Welt und Mond-Schein einstellbar. Neuer Knopf „Blendschutz“, damit Sonne und Mond im Spiel nicht mehr so grell leuchten."
 }
