@@ -1,9 +1,9 @@
 {
-  "version": "1.28.8",
-  "sha256": "cda6b2ff6fb7b036db58d1ce6cb360774fa8bf26b69085d94f35459624bad145",
-  "size": 3311997,
+  "version": "1.28.9",
+  "sha256": "406d33aa4318676d4aa0998041dbf8cb2e3d33cf7f7ab9b22665403e33b6f4e6",
+  "size": 3314986,
   "minShell": 1,
-  "sig": "0sYRDVNmXrSo6Byl2L61g7ZXud7+bNpZgfmjkuruP6ZSdna/m2+s8aJB+JwkmGhRQqEVOVd/Q/NxTvTDdY0GBw==",
-  "created": "2026-12-21T05:32:00.023Z",
-  "notes": "Update 1.28.8: Community: Teilen funktioniert wieder. Bisher kam bei jeder Mod „Das ist keine gültige Mod-Datei“. Geteilte Waffenskins, Himmel und Minimaps erscheinen jetzt auch automatisch mit Bild im Discord in #galerie. Enthalten ist alles aus 1.28.7: FPS-Boost, Mond immer sichtbar, Vorschau wie im Spiel und Low Render nur für ferne Details."
+  "sig": "geH+GxeByuTAiAVVfdWbN85OuyqLnt1teEbt0oAQLbuvM0StOcExBO1qhWYxSOozBhYQdtMv6IOrDApD4+ukAw==",
+  "created": "2026-12-21T05:46:25.999Z",
+  "notes": "Radar-Design: Die Karte im Radar ist nicht mehr durchsichtig (keine Masken mehr, Bilder werden vorher zugeschnitten). Radar einmal neu exportieren."
 }
