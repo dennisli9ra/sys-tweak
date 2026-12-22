@@ -1,9 +1,9 @@
 {
-  "version": "1.30.1",
-  "sha256": "edb23b15e873e3ebf9dea3a9a0c8268327df2396d5a779fde98e13b23625cb51",
-  "size": 3339015,
+  "version": "1.30.2",
+  "sha256": "f25653069ffc346dd756326fc60530281d9d40d28ae51f8f95cbe1fa4d20f57a",
+  "size": 3340448,
   "minShell": 1,
-  "sig": "uCg14hDMUpY6bwie/+VM2ygcuN3u1DKQWRwFnblrAQXfbrdPaQ6PuKUe64hHO3Db/M5QANmYOnLMasVEH3rKAQ==",
-  "created": "2026-12-22T01:36:58.406Z",
-  "notes": "FPS-Check: Windows-Prozesse wie WmiPrvSE werden nicht mehr als CPU-Last angezeigt. Programme lassen sich jetzt mit einem Klick ausblenden."
+  "sig": "lox1mTXc2QCKh4EKJpYNcKhVotpESjvM5TyX5BBBcaJQZQwwcpeCpEBFlB8VnIwhu5fha/9DQlOHiWUvXhvzCA==",
+  "created": "2026-12-22T02:21:38.158Z",
+  "notes": "Waffenskins: Der Skin wird jetzt immer auch in die HD-Version (+hi) geschrieben – vorher konnte im Spiel aus der Nähe (in der Hand) wieder die Original-Waffe erscheinen. Wer seinen Skin mit einer älteren Version gebaut hat: einmal neu exportieren."
 }
