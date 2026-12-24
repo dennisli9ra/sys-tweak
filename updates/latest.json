@@ -1,9 +1,9 @@
 {
-  "version": "1.32.2",
-  "sha256": "93b940cd7b456c1abbb7f44a2ad16552b134554a3d8ac5c134fa6a6ba406e4fa",
-  "size": 3462845,
+  "version": "1.33.0",
+  "sha256": "00ae9c7d1fcd86db1be01de2ab4885544ec7fd6c4b9706110b0a100ccce9decf",
+  "size": 3474203,
   "minShell": 1,
-  "sig": "ftbx6b76kbcE0OYC/yTr7S+rjRraKw+8Ij5rhg4xKWlPr1aY/t/kZh5+8Ogz7HjjkqPmW6SVXQx3dl4EZ+eKAw==",
-  "created": "2026-12-24T05:10:26.174Z",
-  "notes": "Kill-Clipper: Kill-Erkennung für Server ohne X\n• Neu: Kill-Meldung einrahmen (z. B. „KILLFEED · Du hast“) – SYS findet genau diese Meldung im ganzen Video, auch wenn mehrere übereinander stehen\n• Eigene Tode („Du wurdest … getötet“) und andere Infos (z. B. Spawnschutz) zählen nicht mehr als Kill\n• Optional ein 2. Beispiel von einem anderen Kill: SYS erkennt selbst, was gleich bleibt – dann reicht ein grober Rahmen\n• Kill-X zählt nur noch, wenn es rot ist – keine falschen Kills mehr durch Autos, Kanten oder Fadenkreuze\n• Getestet mit einem 20-Minuten-FFA-Video: alle 37 Kills gefunden, kein falscher"
+  "sig": "StqOuW5xRTa7chfLgc8H27flNnbBoQ7+x4UR0wQlykD8xadbgU61tcxSQJk4QBw80gKxlnJoSaz+jt7RvotoCw==",
+  "created": "2026-12-24T07:01:41.961Z",
+  "notes": "Premium & Kill-Clipper\n• Free-Version: Alle Bereiche sind jetzt nur noch mit Key nutzbar – ohne Key bleiben nur Einstellungen, Anmeldung und „Key einlösen“\n• Kill-Clipper: Deine Tode kommen nicht mehr in die Clips – Tod-Meldung einmal einrahmen (z. B. „KILLFEED · Du wurdest“), Clips enden dann vor deinem Tod und starten erst nach dem Respawn\n• Kill-Meldungen, die kommen während du tot bist (Killcam), zählen nicht als Kill\n• Tode werden in der Zeitleiste grau angezeigt\n• Neu: Clips einzeln als fertige Videos speichern – mit Speed-Ramps, Effekten und TikTok/YouTube-Format, auf Wunsch mit Song – ohne eine Montage machen zu müssen\n• Montagen enthalten dadurch nur noch deine Kills"
 }
