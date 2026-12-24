@@ -1,9 +1,9 @@
 {
-  "version": "1.34.0",
-  "sha256": "6f5aac65453685ba391b7a9de925b4dc59cc0a7241eebb1f7acb7467eb8856c7",
-  "size": 3713962,
+  "version": "1.35.0",
+  "sha256": "b3d34d3f392061d5d0589be651df69a6e9c51e9aae367e614578432f99fc63ad",
+  "size": 3751890,
   "minShell": 1,
-  "sig": "uvfkFIb6OI1DNGkHUSlLovS7A9itrtgQn+corP3TnhaMKhuaGcWU7j5uP6mhad8K/FW0mQdgQZbW2Euz5rSyAQ==",
-  "created": "2026-12-24T07:51:38.284Z",
-  "notes": "Neues Design: ruhiger, cleaner Look mit Eisblau als Akzent (Farben weiter in Einstellungen → Design änderbar)\nNeue Startseite: System-Score, FPS-Verlauf, RAM/Speicher/Monitor, FiveM & Fortnite, „Zuletzt“ – „Dein PC“ bleibt\nNeues SYS-Logo überall im Tool (Titelleiste, Start, Anmeldung, Tray)\nNeue Schriften (Inter + Space Mono), Strg+K für die Suche"
+  "sig": "UCS+eEVQdslrAjPVLoixNeHS30nb5nNnugPdpEa+OXeYgOEZPZmowN8zPTUhfRWLG+ypD+sloaE51zt0KPt8Ag==",
+  "created": "2026-12-24T09:22:16.161Z",
+  "notes": "Boost-Test: misst vorher und nachher an derselben Stelle und zeigt dir, was SYS auf deinem PC bringt – Ergebnis als Bild zum Teilen\nTemperaturen live: CPU und Grafikkarte auf der Startseite, dazu Lüfter, Auslastung, Strom und Takt (NVIDIA)\nLüfter früher hochdrehen: Windows-Kühlung auf „Aktiv“ mit einem Klick\nKill-Clipper: zwei Kills grob einrahmen reicht – SYS findet den genauen Killfeed-Rahmen selbst\nAbstürze werden automatisch gemeldet, damit Fehler schneller behoben werden"
 }
