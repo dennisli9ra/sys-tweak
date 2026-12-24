@@ -1,9 +1,9 @@
 {
-  "version": "1.33.1",
-  "sha256": "2f44bfebfc80de403d07ee60d3cfbbf4af960859fc07ae4710a2e106ba2bb680",
-  "size": 3477968,
+  "version": "1.34.0",
+  "sha256": "6f5aac65453685ba391b7a9de925b4dc59cc0a7241eebb1f7acb7467eb8856c7",
+  "size": 3713962,
   "minShell": 1,
-  "sig": "CLyeNZfnuUfTulYBpR0ZX/rdWwP4ypvzgea8uFrnNVAY5mvGDZS2jVZTksDvQI5MRxCe+aBV9Cwj4DVz9dPwBw==",
-  "created": "2026-12-24T07:16:33.512Z",
-  "notes": "Montage: Kill-Sound\n• Neu: Kill-Sound in der Montage – der Original-Schuss aus deinem Clip wird in normaler Geschwindigkeit genau auf den Kill gelegt, auch mitten in der Zeitlupe\n• Dazu wählbar: Impact-Bass auf dem Kill oder beides zusammen\n• Lautstärke vom Kill-Sound einstellbar, Spielsound für den ganzen Clip weiterhin separat"
+  "sig": "uvfkFIb6OI1DNGkHUSlLovS7A9itrtgQn+corP3TnhaMKhuaGcWU7j5uP6mhad8K/FW0mQdgQZbW2Euz5rSyAQ==",
+  "created": "2026-12-24T07:51:38.284Z",
+  "notes": "Neues Design: ruhiger, cleaner Look mit Eisblau als Akzent (Farben weiter in Einstellungen → Design änderbar)\nNeue Startseite: System-Score, FPS-Verlauf, RAM/Speicher/Monitor, FiveM & Fortnite, „Zuletzt“ – „Dein PC“ bleibt\nNeues SYS-Logo überall im Tool (Titelleiste, Start, Anmeldung, Tray)\nNeue Schriften (Inter + Space Mono), Strg+K für die Suche"
 }
