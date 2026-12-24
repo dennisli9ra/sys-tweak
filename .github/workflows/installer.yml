@@ -1,0 +1,39 @@
+name: Installer bauen
+# Baut den Windows-Installer aus dem signierten Update in updates/ (nur wenn installer/build.json geändert wird)
+on:
+  push:
+    branches: [main]
+    paths: ['installer/build.json']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: App aus dem signierten Update holen und prüfen
+        shell: bash
+        run: |
+          V=$(node -p "require('./installer/build.json').version")
+          echo "V=$V" >> "$GITHUB_ENV"
+          node -e "const c=require('crypto'),fs=require('fs');const j=require('./updates/latest.json');const b=fs.readFileSync('updates/sys-tweak-app-'+process.env.V+'.asar');if(j.version!==process.env.V||c.createHash('sha256').update(b).digest('hex')!==j.sha256){console.error('Update passt nicht zu latest.json');process.exit(1)}"
+          npx --yes @electron/asar extract "updates/sys-tweak-app-$V.asar" app
+          node -p "require('./app/package.json').version"
+      - name: Installer bauen
+        shell: bash
+        working-directory: app
+        run: |
+          npm install --save-dev --no-audit --no-fund electron@latest electron-builder@latest
+          npx electron-builder --win --x64 --publish never --config ../installer/builder.json
+          ls -la dist
+      - name: Als Release hochladen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EV=$(node -p "require('./app/node_modules/electron/package.json').version")
+          gh release delete "installer-$V" --yes --cleanup-tag 2>/dev/null || true
+          gh release create "installer-$V" "app/dist/SYS-Essentials-Setup.exe" --title "SYS Essentials $V – Installer" --notes "Installer mit SYS Essentials $V, neuem Logo und neuem Programm-Icon (Electron $EV). Danach aktualisiert sich das Tool wie gewohnt automatisch."

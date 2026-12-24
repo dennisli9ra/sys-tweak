@@ -1,0 +1,25 @@
+{
+  "productName": "SYS Essentials",
+  "copyright": "SYS Essentials",
+  "directories": { "output": "dist" },
+  "files": ["**/*", "!dist{,/**}"],
+  "asar": true,
+  "win": {
+    "target": [{ "target": "nsis", "arch": ["x64"] }],
+    "icon": "../installer/icon.ico"
+  },
+  "nsis": {
+    "oneClick": true,
+    "perMachine": false,
+    "artifactName": "SYS-Essentials-Setup.${ext}",
+    "installerIcon": "../installer/icon.ico",
+    "uninstallerIcon": "../installer/icon.ico",
+    "installerHeaderIcon": "../installer/icon.ico",
+    "shortcutName": "SYS Essentials",
+    "uninstallDisplayName": "SYS Essentials",
+    "createDesktopShortcut": "always",
+    "createStartMenuShortcut": true,
+    "runAfterFinish": true,
+    "deleteAppDataOnUninstall": false
+  }
+}
