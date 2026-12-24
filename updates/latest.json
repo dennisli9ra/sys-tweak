@@ -1,9 +1,9 @@
 {
-  "version": "1.33.0",
-  "sha256": "00ae9c7d1fcd86db1be01de2ab4885544ec7fd6c4b9706110b0a100ccce9decf",
-  "size": 3474203,
+  "version": "1.33.1",
+  "sha256": "2f44bfebfc80de403d07ee60d3cfbbf4af960859fc07ae4710a2e106ba2bb680",
+  "size": 3477968,
   "minShell": 1,
-  "sig": "StqOuW5xRTa7chfLgc8H27flNnbBoQ7+x4UR0wQlykD8xadbgU61tcxSQJk4QBw80gKxlnJoSaz+jt7RvotoCw==",
-  "created": "2026-12-24T07:01:41.961Z",
-  "notes": "Premium & Kill-Clipper\n• Free-Version: Alle Bereiche sind jetzt nur noch mit Key nutzbar – ohne Key bleiben nur Einstellungen, Anmeldung und „Key einlösen“\n• Kill-Clipper: Deine Tode kommen nicht mehr in die Clips – Tod-Meldung einmal einrahmen (z. B. „KILLFEED · Du wurdest“), Clips enden dann vor deinem Tod und starten erst nach dem Respawn\n• Kill-Meldungen, die kommen während du tot bist (Killcam), zählen nicht als Kill\n• Tode werden in der Zeitleiste grau angezeigt\n• Neu: Clips einzeln als fertige Videos speichern – mit Speed-Ramps, Effekten und TikTok/YouTube-Format, auf Wunsch mit Song – ohne eine Montage machen zu müssen\n• Montagen enthalten dadurch nur noch deine Kills"
+  "sig": "CLyeNZfnuUfTulYBpR0ZX/rdWwP4ypvzgea8uFrnNVAY5mvGDZS2jVZTksDvQI5MRxCe+aBV9Cwj4DVz9dPwBw==",
+  "created": "2026-12-24T07:16:33.512Z",
+  "notes": "Montage: Kill-Sound\n• Neu: Kill-Sound in der Montage – der Original-Schuss aus deinem Clip wird in normaler Geschwindigkeit genau auf den Kill gelegt, auch mitten in der Zeitlupe\n• Dazu wählbar: Impact-Bass auf dem Kill oder beides zusammen\n• Lautstärke vom Kill-Sound einstellbar, Spielsound für den ganzen Clip weiterhin separat"
 }
