@@ -1,9 +1,9 @@
 {
-  "version": "1.30.3",
-  "sha256": "b8ccd6a6e8a11448032c60a72cf5feb362e37a2c350aadcc537e105e69acc346",
-  "size": 3343031,
+  "version": "1.31.0",
+  "sha256": "e6227d777b28a5df1f68a13cf8d2c6b10cad2b5fc1ea01909b7196272e9dae66",
+  "size": 3406315,
   "minShell": 1,
-  "sig": "H/4sGgVye3eYXrnm7uZ5u9eZaqszDWjSeJTOKqoKC1yVrIEOEOy0qXIJzIo9aAUftLor79G+8RSsSVc4ghuQCw==",
-  "created": "2026-12-24T01:14:46.337Z",
-  "notes": "• FiveM starten: FiveM stürzte beim Start über SYS Essentials ab („elevated privileges“). Jetzt startet es mit normalen Rechten.\n• Waffenskins: keine dunklen Punkte mehr auf hellen Farben (auch im Spiel).\n• Waffenskins: Ist unter Effekte ein Farbton o. Ä. eingestellt, zeigt das Studio jetzt einen Hinweis – sonst wurde z. B. Grün plötzlich pink."
+  "sig": "3npSwb/cKuu3kZSyCEwU33cehkMmelHh4o8MMmt7zuOBGqogFlr30wgxxq5O833LkU+dBdzU+N1CrqOfJfxPCQ==",
+  "created": "2026-12-24T02:21:17.214Z",
+  "notes": "🎬 NEU: Kill-Clipper (Extras › Kill-Clipper)\n• Lange Aufnahme rein – SYS findet jeden Kill am X in der Bildmitte und im Killfeed.\n• Kills prüfen, Sekunden vor/nach einstellen, Clips speichern.\n• Montage mit deinem Song: jeder Kill landet genau auf dem Beat – optional mit Speed-Ramps (Zeitlupe beim Kill), Zoom & Shake, Flash und als TikTok-Hochformat 9:16."
 }
