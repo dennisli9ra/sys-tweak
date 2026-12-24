@@ -17,7 +17,7 @@ jobs:
       - name: App aus dem signierten Update holen und prüfen
         shell: bash
         run: |
-          V=$(node -p "require('./installer/build.json').version")
+          export V=$(node -p "require('./installer/build.json').version")
           echo "V=$V" >> "$GITHUB_ENV"
           node -e "const c=require('crypto'),fs=require('fs');const j=require('./updates/latest.json');const b=fs.readFileSync('updates/sys-tweak-app-'+process.env.V+'.asar');if(j.version!==process.env.V||c.createHash('sha256').update(b).digest('hex')!==j.sha256){console.error('Update passt nicht zu latest.json');process.exit(1)}"
           npx --yes @electron/asar extract "updates/sys-tweak-app-$V.asar" app
