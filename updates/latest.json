@@ -1,9 +1,9 @@
 {
-  "version": "1.31.0",
-  "sha256": "e6227d777b28a5df1f68a13cf8d2c6b10cad2b5fc1ea01909b7196272e9dae66",
-  "size": 3406315,
+  "version": "1.32.0",
+  "sha256": "1e5373abeb64ecb8ce8aee8976792b5bcb583b0536fcf74f8d0139dbb478c00e",
+  "size": 3445357,
   "minShell": 1,
-  "sig": "3npSwb/cKuu3kZSyCEwU33cehkMmelHh4o8MMmt7zuOBGqogFlr30wgxxq5O833LkU+dBdzU+N1CrqOfJfxPCQ==",
-  "created": "2026-12-24T02:21:17.214Z",
-  "notes": "🎬 NEU: Kill-Clipper (Extras › Kill-Clipper)\n• Lange Aufnahme rein – SYS findet jeden Kill am X in der Bildmitte und im Killfeed.\n• Kills prüfen, Sekunden vor/nach einstellen, Clips speichern.\n• Montage mit deinem Song: jeder Kill landet genau auf dem Beat – optional mit Speed-Ramps (Zeitlupe beim Kill), Zoom & Shake, Flash und als TikTok-Hochformat 9:16."
+  "sig": "JvoU1XexBMLBI7M6Z6n0Pr8cYiviEO+MQXcsZt6WMknSVaaeyAD7MK0M0TqEjicavUjZNJeVWItfZ6oTkhH7Aw==",
+  "created": "2026-12-24T03:14:57.379Z",
+  "notes": "Kill-Clipper & Montage komplett überarbeitet\n• Kill-Erkennung neu: SYS sucht jetzt das echte rote Kill-X am Fadenkreuz in Originalauflösung – Treffer-Marker und Fadenkreuze werden ignoriert, keine falschen Clips mehr\n• Killfeed als Alternative für Server ohne X (Rahmen direkt im Video ziehen)\n• Kill-Clips direkt im Tool anschauen: Klick auf einen Kill spielt den Clip ab, falsche abwählen, eigene Kills mit „K“ setzen\n• Montage neu: Song wird auf betonte Schläge und Drops analysiert – erster Kill landet genau auf dem Drop, jeder weitere auf dem nächsten Schlag (bildgenau)\n• Velocity-Speed-Ramps: schnell → weiche Zeitlupe am Kill → schnell, mit Motion-Blur\n• Neue Effekte: Zoom-Punch, Shake, Flash, RGB-Split, Farblooks + Stil-Vorlagen (Velocity, Clean, Hart)\n• Schnelle Vorschau im Tool, fertige Montage läuft direkt im Player (16:9 und TikTok 9:16)\n• Neues Design für Kill-Clipper und Montage"
 }
