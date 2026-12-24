@@ -1,9 +1,9 @@
 {
-  "version": "1.30.2",
-  "sha256": "f25653069ffc346dd756326fc60530281d9d40d28ae51f8f95cbe1fa4d20f57a",
-  "size": 3340448,
+  "version": "1.30.3",
+  "sha256": "b8ccd6a6e8a11448032c60a72cf5feb362e37a2c350aadcc537e105e69acc346",
+  "size": 3343031,
   "minShell": 1,
-  "sig": "lox1mTXc2QCKh4EKJpYNcKhVotpESjvM5TyX5BBBcaJQZQwwcpeCpEBFlB8VnIwhu5fha/9DQlOHiWUvXhvzCA==",
-  "created": "2026-12-22T02:21:38.158Z",
-  "notes": "Waffenskins: Der Skin wird jetzt immer auch in die HD-Version (+hi) geschrieben – vorher konnte im Spiel aus der Nähe (in der Hand) wieder die Original-Waffe erscheinen. Wer seinen Skin mit einer älteren Version gebaut hat: einmal neu exportieren."
+  "sig": "H/4sGgVye3eYXrnm7uZ5u9eZaqszDWjSeJTOKqoKC1yVrIEOEOy0qXIJzIo9aAUftLor79G+8RSsSVc4ghuQCw==",
+  "created": "2026-12-24T01:14:46.337Z",
+  "notes": "• FiveM starten: FiveM stürzte beim Start über SYS Essentials ab („elevated privileges“). Jetzt startet es mit normalen Rechten.\n• Waffenskins: keine dunklen Punkte mehr auf hellen Farben (auch im Spiel).\n• Waffenskins: Ist unter Effekte ein Farbton o. Ä. eingestellt, zeigt das Studio jetzt einen Hinweis – sonst wurde z. B. Grün plötzlich pink."
 }
