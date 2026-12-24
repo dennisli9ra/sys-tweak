@@ -1,9 +1,9 @@
 {
-  "version": "1.32.1",
-  "sha256": "71ff1b68d212e9febcc5388129517210f2bca1fcd7d2fc1312e3c090b7e677ca",
-  "size": 3449423,
+  "version": "1.32.2",
+  "sha256": "93b940cd7b456c1abbb7f44a2ad16552b134554a3d8ac5c134fa6a6ba406e4fa",
+  "size": 3462845,
   "minShell": 1,
-  "sig": "2eFbNmtWfiFtySXfxLfh0C5orkvJ3z+w6oZIFHl59R60Xt4OGgxisuZfO7FcUkF3tfmLZ1O+aYyYS7U92VQ/Cg==",
-  "created": "2026-12-24T03:23:30.473Z",
-  "notes": "Kill-Clipper: YouTube oder TikTok wählen\n• Neu: Plattform auswählen – YouTube (16:9), TikTok (9:16) oder beide\n• TikTok-Montagen werden direkt im Hochformat 1080×1920 gerendert – schärfer, Effekte passend fürs Hochformat, Kill bleibt in der Mitte\n• Auch einzelne Kill-Clips lassen sich jetzt als TikTok-Hochformat speichern\n• Bei TikTok zeigt der Player, welcher Bereich später im Video zu sehen ist\n• Vorschau im Tool erscheint im gewählten Format"
+  "sig": "ftbx6b76kbcE0OYC/yTr7S+rjRraKw+8Ij5rhg4xKWlPr1aY/t/kZh5+8Ogz7HjjkqPmW6SVXQx3dl4EZ+eKAw==",
+  "created": "2026-12-24T05:10:26.174Z",
+  "notes": "Kill-Clipper: Kill-Erkennung für Server ohne X\n• Neu: Kill-Meldung einrahmen (z. B. „KILLFEED · Du hast“) – SYS findet genau diese Meldung im ganzen Video, auch wenn mehrere übereinander stehen\n• Eigene Tode („Du wurdest … getötet“) und andere Infos (z. B. Spawnschutz) zählen nicht mehr als Kill\n• Optional ein 2. Beispiel von einem anderen Kill: SYS erkennt selbst, was gleich bleibt – dann reicht ein grober Rahmen\n• Kill-X zählt nur noch, wenn es rot ist – keine falschen Kills mehr durch Autos, Kanten oder Fadenkreuze\n• Getestet mit einem 20-Minuten-FFA-Video: alle 37 Kills gefunden, kein falscher"
 }
