@@ -1,9 +1,9 @@
 {
-  "version": "1.32.0",
-  "sha256": "1e5373abeb64ecb8ce8aee8976792b5bcb583b0536fcf74f8d0139dbb478c00e",
-  "size": 3445357,
+  "version": "1.32.1",
+  "sha256": "71ff1b68d212e9febcc5388129517210f2bca1fcd7d2fc1312e3c090b7e677ca",
+  "size": 3449423,
   "minShell": 1,
-  "sig": "JvoU1XexBMLBI7M6Z6n0Pr8cYiviEO+MQXcsZt6WMknSVaaeyAD7MK0M0TqEjicavUjZNJeVWItfZ6oTkhH7Aw==",
-  "created": "2026-12-24T03:14:57.379Z",
-  "notes": "Kill-Clipper & Montage komplett überarbeitet\n• Kill-Erkennung neu: SYS sucht jetzt das echte rote Kill-X am Fadenkreuz in Originalauflösung – Treffer-Marker und Fadenkreuze werden ignoriert, keine falschen Clips mehr\n• Killfeed als Alternative für Server ohne X (Rahmen direkt im Video ziehen)\n• Kill-Clips direkt im Tool anschauen: Klick auf einen Kill spielt den Clip ab, falsche abwählen, eigene Kills mit „K“ setzen\n• Montage neu: Song wird auf betonte Schläge und Drops analysiert – erster Kill landet genau auf dem Drop, jeder weitere auf dem nächsten Schlag (bildgenau)\n• Velocity-Speed-Ramps: schnell → weiche Zeitlupe am Kill → schnell, mit Motion-Blur\n• Neue Effekte: Zoom-Punch, Shake, Flash, RGB-Split, Farblooks + Stil-Vorlagen (Velocity, Clean, Hart)\n• Schnelle Vorschau im Tool, fertige Montage läuft direkt im Player (16:9 und TikTok 9:16)\n• Neues Design für Kill-Clipper und Montage"
+  "sig": "2eFbNmtWfiFtySXfxLfh0C5orkvJ3z+w6oZIFHl59R60Xt4OGgxisuZfO7FcUkF3tfmLZ1O+aYyYS7U92VQ/Cg==",
+  "created": "2026-12-24T03:23:30.473Z",
+  "notes": "Kill-Clipper: YouTube oder TikTok wählen\n• Neu: Plattform auswählen – YouTube (16:9), TikTok (9:16) oder beide\n• TikTok-Montagen werden direkt im Hochformat 1080×1920 gerendert – schärfer, Effekte passend fürs Hochformat, Kill bleibt in der Mitte\n• Auch einzelne Kill-Clips lassen sich jetzt als TikTok-Hochformat speichern\n• Bei TikTok zeigt der Player, welcher Bereich später im Video zu sehen ist\n• Vorschau im Tool erscheint im gewählten Format"
 }
