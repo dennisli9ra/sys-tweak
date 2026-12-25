@@ -1,9 +1,9 @@
 {
-  "version": "1.35.0",
-  "sha256": "b3d34d3f392061d5d0589be651df69a6e9c51e9aae367e614578432f99fc63ad",
-  "size": 3751890,
+  "version": "1.36.0",
+  "sha256": "d2b126b0812d662a7c4b6129d94694db16d89f68ee062a8d45e77a1f1dcab394",
+  "size": 3760009,
   "minShell": 1,
-  "sig": "UCS+eEVQdslrAjPVLoixNeHS30nb5nNnugPdpEa+OXeYgOEZPZmowN8zPTUhfRWLG+ypD+sloaE51zt0KPt8Ag==",
-  "created": "2026-12-24T09:22:16.161Z",
-  "notes": "Boost-Test: misst vorher und nachher an derselben Stelle und zeigt dir, was SYS auf deinem PC bringt – Ergebnis als Bild zum Teilen\nTemperaturen live: CPU und Grafikkarte auf der Startseite, dazu Lüfter, Auslastung, Strom und Takt (NVIDIA)\nLüfter früher hochdrehen: Windows-Kühlung auf „Aktiv“ mit einem Klick\nKill-Clipper: zwei Kills grob einrahmen reicht – SYS findet den genauen Killfeed-Rahmen selbst\nAbstürze werden automatisch gemeldet, damit Fehler schneller behoben werden"
+  "sig": "OUdcU74vCw97wr6uAno4KRaB0TmLxWdAEULknEGNK8GQCjBtrwTHJmFr0KKsZy21mH4vh6iIECIKrOzJNahTCQ==",
+  "created": "2026-12-25T01:34:36.634Z",
+  "notes": "Kill-Clipper: Eigene Clips in Montagen – pack dich selbst rein (Intro, Reaction, Facecam, Outro), am Anfang, zwischen den Kills oder am Ende\nHandy-Hochkant passt automatisch: in TikTok füllt es das ganze Bild, in YouTube mit unscharfem Rand\nTon vom eigenen Clip an, leise oder aus\nFix: Ton in Montagen bricht nicht mehr ab, wenn ein Clip Mono-Ton hat"
 }
