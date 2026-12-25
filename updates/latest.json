@@ -1,9 +1,9 @@
 {
-  "version": "1.36.0",
-  "sha256": "d2b126b0812d662a7c4b6129d94694db16d89f68ee062a8d45e77a1f1dcab394",
-  "size": 3760009,
+  "version": "1.36.1",
+  "sha256": "b689dc60308d150209f513866c190367b416862bee75575fa206471eabfa97ba",
+  "size": 3760229,
   "minShell": 1,
-  "sig": "OUdcU74vCw97wr6uAno4KRaB0TmLxWdAEULknEGNK8GQCjBtrwTHJmFr0KKsZy21mH4vh6iIECIKrOzJNahTCQ==",
-  "created": "2026-12-25T01:34:36.634Z",
-  "notes": "Kill-Clipper: Eigene Clips in Montagen – pack dich selbst rein (Intro, Reaction, Facecam, Outro), am Anfang, zwischen den Kills oder am Ende\nHandy-Hochkant passt automatisch: in TikTok füllt es das ganze Bild, in YouTube mit unscharfem Rand\nTon vom eigenen Clip an, leise oder aus\nFix: Ton in Montagen bricht nicht mehr ab, wenn ein Clip Mono-Ton hat"
+  "sig": "2j6XVHfc35yFRfqMN2L7xsq8Wr8b87vJqPZMJu+m2hPLT1E2ACQprsm4iA1DvxOUUY8Kv1FsKHFfxmZ6dpgzDw==",
+  "created": "2026-12-25T01:57:13.220Z",
+  "notes": "Montagen sauberer: keine Geisterbilder (Doppelbilder) mehr nach Schnitten und in der Zeitlupe\nFlash aus = jetzt auch kein Ruck/Zoom-Stoß mehr auf jedem Schnitt\nStil „Clean“ ohne Motion-Blur – wirklich ruhig und klar"
 }
